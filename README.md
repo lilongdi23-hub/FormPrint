@@ -4,7 +4,16 @@
 
 [English](#english) · [提交反馈 / Report an issue](https://github.com/lilongdi23-hub/FormPrint/issues)
 
-**0.9 Beta · Windows 11 x64 · 核心功能无需 AI 或 API Key**
+**0.9.1 Beta · Windows 11 x64 · 核心功能无需 AI 或 API Key**
+
+## 下载与使用
+
+1. 安装并启动 [Bambu Studio](https://github.com/bambulab/BambuStudio/releases)，确保已有对应机型的官方预设。
+2. 在 [Releases](https://github.com/lilongdi23-hub/FormPrint/releases) 选择测试版，下载 FormPrint-0.9.1-Win11-x64.zip。完整解压到新目录，双击 FormPrint.exe，保留控制台窗口。Windows 版本未签名。
+3. 首次使用可点击“试用样件”，选择机型、喷嘴、打印板和耗材，点击推荐。无法匹配时在程序设置指定 Studio 和 resources/profiles/BBL 路径。
+4. 选择智能摆盘并试切，保存选中的工程。请在 Studio 中打开为工程并检查，不会自动打印。
+
+STL、3MF、OBJ 与核心推荐不需要云端 AI。首次导入 STEP、IGES、BREP 等文件时，可确认从 npm 下载约 4.4 MB 的 CAD 组件。只下载组件，不上传模型。组件保存在 %APPDATA%\FormPrint\CAD-0.0.23，可删除。无法联网时可先将 CAD 转为 STL。SCAD、SVG、DXF 需另装 OpenSCAD。请只打开可信工程与脚本。可选 AI 功能启用后按界面说明发送数据，可能产生费用。
 
 ## 你可以用它做什么？
 
@@ -39,6 +48,12 @@ X2D、A1 mini、A1、P1S、P1P、P2S、X1 Carbon、X1、X1E、H2S。当前 A1 mi
 
 FormPrint is an independent Windows desktop assistant for Bambu Lab printers. It explains recommended settings, runs local trial slices with Bambu Studio, and compares print time, travel, material use and support time. Save the layout you choose as an editable 3MF project. Core features require no AI service or API key.
 
-Version 0.9 is a beta. Sample projects were sliced with Bambu Studio 2.9.2.65 on Linux using 0.4 mm profiles for the ten machines listed above. The Windows build and physical printers have not been verified. Review the sliced toolpaths and material assignments before printing.
+Version 0.9.1 is a beta. Sample projects were sliced with Bambu Studio 2.9.2.65 on Linux using 0.4 mm profiles for the ten machines listed above. The Windows build and physical printers have not been verified. Review the sliced toolpaths and material assignments before printing.
 
 FormPrint 是独立第三方项目，与拓竹官方无隶属关系。FormPrint is not affiliated with or endorsed by Bambu Lab.
+
+## License · 许可证
+
+FormPrint is licensed under [GNU AGPL version 3 only](LICENSE) (AGPL-3.0-only), without warranty. See [third-party notices](THIRD_PARTY_NOTICES.md), [build instructions](BUILD.md) and [changes](CHANGELOG.md). Developed with AI assistance.
+
+Install Bambu Studio separately, download the Windows ZIP from [Releases](https://github.com/lilongdi23-hub/FormPrint/releases), extract it and run FormPrint.exe. The optional CAD importer is fetched directly from npm with your permission. The executable is unsigned. Full corresponding application source is included in the ZIP.

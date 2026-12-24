@@ -1,0 +1,1182 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>层序 0.9.1 · 切片工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#19302e;font:14px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif;--green:#087c62;--line:#dbe4e0;--muted:#60756f}
+header,.line,.brand,.row{display:flex;align-items:center;gap:10px}.line{justify-content:space-between;flex-wrap:wrap}header{background:#122e2b;color:white;height:70px;padding:0 max(4%,(100vw - 1330px)/2);justify-content:space-between}.brand{font-size:21px;font-weight:700;letter-spacing:1px}.brand small{font:12px Arial;letter-spacing:2px;color:#b8d6cb}button,select,input,textarea{color:inherit;font:inherit;background:white;border:1px solid #cfdbd6;border-radius:8px;padding:8px 10px;max-width:100%;outline-color:#1e9b77}button{cursor:pointer;font-weight:600;transition:.15s}button:hover{background:#edf7f3;border-color:#81b9a4}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--green);border-color:var(--green);color:white}button.primary:hover{background:#06644f}header button{background:#21423d;border-color:#395954;font-size:13px}header button:hover{background:#2a554c}.status{color:#9de6ba;font-size:12px;margin-right:8px}main{width:92%;max-width:1330px;margin:24px auto 56px}h1,h2,h3,p{margin:0}h1{font-size:25px;letter-spacing:.5px}h2{font-size:17px}h3{font-size:14px}p,.help,small,summary{color:var(--muted);font-size:13px}.help{margin-top:7px}small{font-size:12px}summary{cursor:pointer;font-weight:bold}section,dialog{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 5px #173f3403;padding:20px;min-width:0}section{margin-top:16px}dialog{width:min(600px,94vw);color:inherit;max-height:92vh;box-shadow:0 10px 60px #16382c30}dialog::backdrop{background:#142e2960;backdrop-filter:blur(3px)}.grid{display:grid;gap:16px;grid-template-columns:minmax(360px,0.9fr) minmax(480px,1.15fr)}.inputs{display:grid;gap:12px;grid-template-columns:1.1fr .8fr 1.1fr 1.3fr}.inputs label,dialog label{font-size:13px;color:var(--muted);display:block}select,input:not([type=checkbox]),textarea{display:block;width:100%;margin-top:4px;color:#172f29}dialog label,dialog .row,dialog p,dialog textarea{margin-top:12px}textarea{resize:vertical}#code{height:245px;font:13px/1.6 Consolas,monospace}.num{font:600 11px monospace;background:#e3f4ec;color:#14755a;padding:4px 6px;border-radius:5px;margin-right:8px;vertical-align:2px}.bar{margin-bottom:14px}.soft{color:var(--green);background:#eaf6ef;border-color:#cbe7da}.btns{display:flex;flex-wrap:wrap;gap:6px}.btns button,.sm{font-size:13px;padding:7px 10px}.viewport{border:1px solid var(--line);border-radius:11px;position:relative;overflow:hidden;background:linear-gradient(#dce6e26b 1px,transparent 1px),linear-gradient(90deg,#dce6e26b 1px,transparent 1px),#f6f9f7;background-size:22px 22px;height:260px;margin:12px 0}.viewport.hover{border:2px dashed #087c62}canvas{width:100%;height:100%;cursor:grab;touch-action:none}#empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer}#empty svg{width:76px;margin-bottom:4px}#empty b{font-size:16px}#stats{font-size:13px;font-variant-numeric:tabular-nums;margin-bottom:8px}.slot{display:grid;grid-template-columns:42px minmax(90px,1fr) 94px 30px;gap:6px;align-items:center;border-top:1px solid #e6edea;padding:9px 0}.slot small{grid-column:1/-1;overflow-wrap:anywhere}.slot select,.slot button{font-size:12px;padding:7px 4px}.slot input{height:35px;padding:2px;cursor:pointer}.modes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:13px}.modes button{font-size:13px;padding:9px 2px}.modes .on{background:#163e36;color:#fff;border-color:#163e36}.note{padding:11px 13px;border-radius:8px;background:#eff7f2;font-size:13px;color:#246453;margin:11px 0;white-space:pre-line;overflow-wrap:anywhere}.warn{background:#fff6df;color:#875221}.bad{background:#ffefed;color:#9f3d31}.tag{color:var(--green);font-size:12px}.nothing{padding:28px 0;text-align:center;color:#71837e}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;border-bottom:1px solid #e7eeeb;padding:10px 6px;vertical-align:middle}thead th{font-size:12px;color:var(--muted);background:#f5f8f6}td:first-child{min-width:90px}td b{color:var(--green)}td:last-child{color:#526861}td input{margin:0 6px 0 0;accent-color:var(--green)}input[type=checkbox]{accent-color:var(--green)}.footer{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}.footer button{padding:10px 18px}#answer,#msg,#where{white-space:pre-wrap;overflow-wrap:anywhere}#msg{max-height:200px;overflow:auto}#result{border:1px solid #b5dace;background:#fbfefc}#busy{width:360px;text-align:center}a{color:var(--green)}[hidden]{display:none!important}.mono{font-family:Consolas,monospace}#imgprev{max-height:155px;max-width:100%}details{margin-top:12px}
+@media(max-width:980px){.grid{grid-template-columns:1fr}.inputs{grid-template-columns:1fr 1fr}header small,.status{display:none}}@media(max-width:550px){main{width:96%}section{padding:13px}.modes{grid-template-columns:repeat(3,1fr)}.row{flex-wrap:wrap}}
+.basis{font-size:11px;background:#e5f4ed;color:#167053;padding:2px 6px;border-radius:4px;margin-right:6px}#diff td:last-child{min-width:190px;line-height:1.65}#diff td:nth-child(2),#diff td:nth-child(3){min-width:65px}#keepText p{margin-top:9px}#feature{margin-top:9px;display:block}.resultsNote{margin:14px 0 6px}#diff td:last-child{min-width:100px}#diff td.reason{padding:0 6px 13px;font-size:12px;color:#667670}#diff tr:has(+tr .reason) td{border:none}#diff .pick{padding:5px 6px;border:none;background:#f1f6f4;font-size:12px}#diff input,#diff select{width:100%;padding:6px 8px;border:1px solid #bdcfc8;border-radius:6px;font-size:13px}#diff .custom{background:#e8f7ed;border-color:#298963}#diff [aria-invalid=true]{background:#ffede6;border-color:#b24c36}#risk{white-space:pre-line;margin:10px 0}#diff small{white-space:nowrap}#diff td:nth-child(3) button{color:#05715b} #heat table{margin-bottom:8px}#heat input{padding:5px 7px;border:1px solid #bacfc3;border-radius:6px}#heat input:invalid{border-color:#c84938}#heat details,#colors6,#paint6{background:#f6faf8;padding:12px;border-radius:12px;margin:10px 0}#heat td{padding:5px 4px}#heat td:last-child{min-width:155px}.chip6{display:inline-block;width:16px;height:16px;margin:0 4px;border:1px solid #b0bbb5;border-radius:5px;vertical-align:middle}#locks6{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}#locks6 label{font-size:12px}#paintRows label{justify-content:space-between;margin:5px 0}#paintRows input{width:60px}#map6{font-size:12px}#connect6 input[type=password]{width:100%} #p7{margin:16px 0;border:1px solid #a3cfc4}#p7 summary{font-size:16px;color:#07584b}#p7 .split7{display:grid;grid-template-columns:1fr 1fr;gap:24px}#p7 .inputs{display:grid;grid-template-columns:1fr 1fr}#p7 .line{gap:10px;flex-wrap:wrap}#p7 button{margin:4px 0}#p7 p{line-height:1.7}#p7 select,#p7 input[type=number]{padding:7px}#swatches7{padding:6px 12px;background:#f1f7f5}#swatches7 p{margin:3px}#status7{white-space:pre-line}.shared7{padding:14px;background:#e0f2ee;border-radius:10px;margin:8px 0}.shared7 .line{margin-top:8px}#stop7{margin-top:12px}@media(max-width:950px){#p7 .split7{grid-template-columns:1fr}}#summary8:empty{display:none}#setup8 .inputs{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}#mount8 #setup8{box-shadow:none;padding:8px;border:1px solid var(--line)}#panel8{margin:14px 0}#panel8 button{width:100%}#preview8{padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:10px}#layout9{margin:18px 0}#layout9 .inputs{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}#table9 td,#table9 th{white-space:nowrap;padding:10px 8px}#table9 table{min-width:840px}#table9 .sm{white-space:normal}#detail9 img{display:block;border-radius:14px}#detail9{margin-top:18px}#saved9{overflow-wrap:anywhere}#layout9 .grid{grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr))}</style>
+<header><div class="brand"><svg width="34" height="36" viewBox="0 0 40 40"><path fill="#72dfac" d="m2 13 18-9 18 9-18 9z"/><path fill="none" stroke="#b6edd1" stroke-width="3" d="m3 20 17 9 17-9M3 27l17 9 17-9"/></svg>层序 <small>FORMPRINT</small></div><div class="row"><button onclick="$('connect6').showModal()">AI 与 API Key</button><span id="localStatus" class="status">●　无 AI 模式</span><button onclick="$('settings').showModal()">程序设置</button><button onclick="quit()">退出</button></div></header>
+<main>
+<div class="line"><h1>切片工作台　<small>0.9.1</small></h1><small id="ver">正在查找 Bambu Studio…</small></div>
+<div id="home8"></div><section id="setup8"><div class="inputs">
+<label>打印机<select id="machine"><option value="X2D">X2D　·　主力</option><option value="A1 mini">A1 mini　·　备用</option><option value="A1">A1</option><option value="P1S">P1S</option><option value="P1P">P1P</option><option value="P2S">P2S</option><option value="X1 Carbon">X1 Carbon · X1C</option><option value="X1">X1</option><option value="X1E">X1E</option><option value="H2S">H2S</option></select></label>
+<label>喷嘴直径<select id="nozzle"><option value="0.4">0.4 mm</option><option value="0.2">0.2 mm</option><option value="0.6">0.6 mm</option><option value="0.8">0.8 mm</option></select></label>
+<label>供料配置<select id="ams"><option value="1">AMS 2 Pro × 1</option><option value="2">AMS 2 Pro × 2</option><option value="0" disabled>无 AMS lite</option></select></label>
+<label>实际打印板<select id="bed"><option value="">请选择打印板</option><option value="Textured PEI Plate">纹理 PEI 板</option><option value="High Temp Plate">光面 PEI / 高温板</option><option value="Cool Plate">低温板</option><option value="Engineering Plate">工程板</option></select></label>
+</div><div class="line help"><span id="feed"></span><button class="sm" onclick="save()">保存常用配置</button></div><div id="connection" hidden class="note warn"><div id="statusText"></div><div class="btns" style="margin-top:8px"><button onclick="rescan().catch(error)">重新检测</button><button onclick="browse()">选择切片程序</button></div></div><div id="error" hidden class="note bad"></div></section>
+<section id="p7"><details id="p7details"><summary>手办专用　逐面保色 · 减色与试切　<span class="basis">0.9.1</span></summary>
+<p>用于 X2D 单盘、单网格、同款 PLA、逐整面涂色的拓竹 3MF。这里独立保留原工程，不读取普通导入区的设置。仅选择可信工程，沿用原文件的机器代码。细分画笔和多网格文件可改用下方原工程色卡。</p>
+<input type="file" id="input7" accept=".3mf" onchange="load7(this)">
+<div id="work7" hidden>
+<div id="summary7" class="note"></div><p id="detail7" class="note warn"></p>
+<div class="split7"><div>
+<h3>01　锁定关键色</h3><p>勾选必须保留的色号，例如肤色和球衣红。自动方案按明暗、饱和度、暖色与面数选择代表色，可逐行修改归属。</p>
+<div class="line"><label>目标色数 <select id="num7" onchange="suggest7()"></select></label><button onclick="suggest7()">重新推荐</button><button onclick="clearLocks7()">取消锁定</button></div>
+<div class="scroll"><table><thead><tr><th>锁定 · 原色</th><th>面数占比</th><th>归并至</th></tr></thead><tbody id="palette7"></tbody></table></div></div>
+<div><h3>02　打印与供料</h3>
+<div id="swatches7"></div>
+<label>副喷嘴外置卷<select id="right7"></select></label>
+<p>双色建议一卷一个喷嘴。多色可试切每个候选外置卷，结果按用时排序并列出克数。默认按面数选择，仅为起点。</p>
+<div class="inputs"><label>层高 mm<input type="number" step="0.01" id="layer7"></label><label>墙层数<input type="number" min="1" max="30" id="walls7"></label><label>外墙速度上限 mm/s<input type="number" min="1" max="500" id="speed7" placeholder="原速度"></label><label>支撑<select id="support7"><option value="">沿用原工程</option><option value="tree(auto)">自动树状</option><option value="normal(auto)">自动普通</option><option value="off">关闭</option></select></label></div>
+<div class="line"><button onclick="fine7()">手办建议</button><button onclick="original7()">恢复原工艺</button></div>
+<p id="why7"></p>
+<label><input type="checkbox" id="clean7"> 删除小型独立区域（小于最大区域顶点数的 1%）</label>
+<p id="piece7"></p>
+<div class="line"><label>元/kg <input id="price7" type="number" min="0" value="80" style="width:86px" oninput="results7()"></label></div>
+<div class="btns"><button class="primary" onclick="run7('one')">试切当前方案</button><button onclick="jump9('paint')">手办智能摆盘</button><button onclick="run7('quick')">仅生成并重载</button><button onclick="run7('colors')">比较 2–5 色</button><button onclick="run7('slots')">比较外置卷</button></div>
+<p>色数比较按锁定色重新计算。外置卷比较使用当前逐色映射。保色模式使用固定擦料塔起点 X55 Y161，须核对避让。每次试切都另存工程，大文件可能需要数分钟。原工程缩略图可能仍显示旧颜色，请看 Studio 切片预览。</p></div></div>
+<div id="status7" class="note" hidden></div><div class="scroll" id="results7"></div>
+</div></details></section>
+<div class="grid"><div><section><div class="line bar"><h2><span class="num">01</span>模型与分色</h2><button class="sm" id="demoBtn" onclick="demo()">试用双色样件</button></div>
+<div class="btns"><button class="soft" onclick="$('file').click()">＋ 导入图纸</button><button onclick="$('sc').showModal()">OpenSCAD 代码</button><button class="ai-tool" hidden onclick="$('hy').showModal()">图片转模型</button><button onclick="parts=[];render()">清空</button></div>
+<details id="paint6"><summary>保留画笔涂色 · 单独替换 3MF 原工程色卡</summary><p>直接在此处选择未切片的拓竹工程。保留涂色区域及原工艺，只改全工程的耗材颜色，不减少料槽、不套用下方参数。缩略图可能显示旧色。重新打开后请复核材料与冲刷量并重新切片。</p><input id="paintInput" type="file" accept=".3mf" onchange="readPaint6(this)"><div id="paintRows"></div><button id="paintSave" disabled onclick="savePaint6()">下载换色工程</button></details><input hidden id="file" type="file" accept=".3mf,.stl,.scad,.obj,.stp,.step,.igs,.iges,.brep,.svg,.dxf" multiple>
+<div class="help"><label><input type="checkbox" id="one"> 将 3MF 合并为单色</label>　<details><summary>格式与导入范围</summary><p>3MF 读取原始装配位置和部分基础分色，按盘导入并新建工程。原工艺、画笔涂色、支撑标记和 G-code 不带入。STEP、IGES、BREP 与 OBJ 按单色实体导入。SVG 和 DXF 需安装 OpenSCAD，仅拉伸闭合轮廓。多个文件共用坐标，不自动分开。</p></details></div><div class="note" id="imported" hidden></div><div class="viewport" id="drop"><canvas id="scene"></canvas><div id="empty" onclick="$('file').click()"><svg viewBox="0 0 80 80" fill="none" stroke="#237c66" stroke-width="1.6"><path fill="#cee9de" d="M40 5 72 22 40 40 8 22Z"/><path fill="#e8f6f1" d="m8 22 32 18v35L8 57Z"/><path fill="#9ed9c3" d="M40 40 72 22v35L40 75Z"/><path d="M24 13 56 31v17M26 51V33m-7 4 7-6 7 13"/></svg><b>拖入 3MF、STL 或 CAD 图纸</b><p>STEP / STP · OBJ · IGES · BREP · SCAD · SVG / DXF</p></div></div>
+<div class="line"><div id="stats"></div><button class="sm" id="stlsave" onclick="saveMesh()" hidden>导出最近部件 STL</button></div><div class="line"><h3>耗材与颜色</h3><small id="npart"></small></div><details id="colors6" open hidden><summary>分件配色与减色　<span id="cap6"></span></summary>
+<p>按感知色差合并相近颜色。先锁定要保留的关键色。适用于分件基础色，不能自动识别五官。</p>
+<div id="locks6"></div><div class="line"><label>目标卷数上限 <input style="width:70px" id="target6" min="1" type="number" oninput="preview6()"></label><button onclick="preview6()">预览配色</button><button id="commit6" class="primary" onclick="commit6()" disabled>应用配色</button><button id="undo6" onclick="revert6()" hidden>恢复合并前</button></div><div id="map6" style="white-space:pre-line"></div></details>
+<div id="mount8"></div><details><summary>读取 Studio 耗材与颜色</summary><p>读取本机上次保存的色卡。需要最新颜色时，在 Studio 同步 AMS 后另存 3MF，再从工程读取。保存顺序不代表实时槽位。只匹配当前机型的预设，不复制自定义温度。</p><button onclick="read8()">读取本机 Studio</button><input type="file" accept=".3mf" onchange="read8(this)"><p id="src8"></p></details><div id="slots"></div><p id="hint">每个分色组对应一种耗材。拖动预览可旋转视角，打印方向保持原样。</p>
+<details><summary>更换品牌或记录自有线材</summary><p>按实际卷选择对应的 Bambu 或 Generic 材料预设。自有品牌和价格用于报告与成本估算，不覆盖温度、流量校准值。</p><div id="brands"></div></details><div id="panel8" hidden><label><input id="toggle8" type="checkbox" onchange="enable8(this.checked)"> 生成支撑 · X2D 自动分配副喷嘴</label><p id="route8"></p><button class="primary" onclick="recommend8()" id="rec8">按机型、打印板和耗材推荐参数</button></div><div id="heat" hidden></div></section></div>
+<section><div class="line bar"><h2><span class="num">02</span>参数调整</h2><span class="tag" id="count"></span></div><div class="modes" id="modes"></div>
+<div id="summary8" class="note" style="white-space:pre-line;font-weight:bold"></div>
+<div id="preview8" hidden><h3>支撑预览 · 本机试切</h3><p id="state8"></p><div id="drawing8" hidden><div style="overflow:auto;max-height:420px"><img id="img8" alt="切片路径" style="width:100%;cursor:zoom-in" onclick="this.style.width=this.style.width==='100%'?'220%':'100%'"></div><b id="level8"></b><input style="width:100%" type="range" id="layer8" min="0" oninput="frame8()"><p><b style="color:#375369">■ 模型</b>　<b style="color:#c17000">■ 支撑主体</b>　<b style="color:#9b32c9">■ 接触层</b>　绿色为料塔，灰色为裙边等。点击放大。根据 G-code 分层绘制，长任务抽层、圆弧按弦显示，请在 Studio 复核完整路径。</p></div></div><p id="baseline"></p><div id="advice" class="note"></div>
+<div id="diff" class="scroll"></div><details hidden id="kept"><summary>哪些参数保留默认值？为什么？</summary><div id="keepText"></div></details>
+<div class="line help"><button class="sm" id="all" onclick="resetParams(false)">全部用推荐</button><button class="sm" id="restore" onclick="resetParams(true)">全部恢复默认</button><button class="sm ai-tool" hidden onclick="review()">DeepSeek 复核 ↗</button></div>
+<div id="risk" hidden></div><details><summary>本地判断依据</summary><p>按三角面估计外形、底面与朝下区域。悬垂会包含可能可桥接的部分，无法判断真实受力与公差。颜色用于分料和切片，冲刷量交给 Studio。保留温度、流量、机器启动代码。风险提示不自动改值。</p></details>
+<div class="footer"><label><input type="checkbox" id="compare" checked onchange="$('breakdown').disabled=!this.checked"> 同时试切默认和调整方案，比较时间及用料</label><label id="feature"><input type="checkbox" id="breakdown"> 分项试切，分别看各项调整对时间和用料的影响</label><p>会增加切片次数。层高和顶底层数作为一组对比。</p><div class="help">生成独立可编辑工程。不会覆盖预设，也不会向打印机发任务。</div><div class="row" style="margin-top:12px"><button class="primary" id="make" onclick="produce(true)">生成并打开 Bambu Studio</button><button onclick="jump9('normal')">智能摆盘</button><button id="only" onclick="produce(false)">仅生成</button></div></div>
+</section></div>
+<section id="layout9">
+<div class="line bar"><h2><span class="num">03</span>智能摆盘</h2><small>本机试切　·　逐层打印</small></div>
+<p>先完成参数推荐或手办配色。每轮保留当前工艺，试切不同摆法。仅保存你选中的方案，原工程不受影响。</p>
+<div class="inputs">
+<label>模型来源<select id="source9" onchange="scope9()"><option value="normal">普通导入 · 当前参数</option><option value="paint">手办 · 当前保色方案</option></select></label>
+<label>排序目标<select id="goal9" onchange="rank9()"><option>智能均衡</option><option>最快打印</option><option>最省耗材</option><option>外观优先 · 少支撑</option><option>稳定优先 · 低矮宽底</option></select></label>
+<label>试切上限<select id="limit9"><option value="3">快速 · 3 组</option><option value="8" selected>标准 · 8 组</option><option value="20">深度 · 20 组</option></select></label>
+<label>预留间距 mm<input type="number" min="6" max="50" value="12" id="gap9"></label>
+</div>
+<div class="row" style="flex-wrap:wrap;margin:14px 0">
+<label><input type="checkbox" id="fixed9" onchange="scope9()"> 锁定模型方向</label>
+<label><input type="checkbox" id="tilt9"> 允许换底面及倾斜</label>
+<label><input type="checkbox" id="tower9"> 固定原擦料塔位置</label>
+<label><input type="checkbox" id="sep9" onchange="scope9()"> 独立零件分开排布</label>
+</div>
+<div class="row" style="flex-wrap:wrap"><label>重要外观面<select id="protect9"><option value="0">不限朝向</option><option value="3">顶部 +Z</option><option value="-2">前面 −Y</option><option value="2">后面 +Y</option><option value="-1">左面 −X</option><option value="1">右面 +X</option></select></label><label id="lockbox9" hidden>保持分件方向<select id="lockpart9"><option value="0">全部参与旋转</option></select></label></div><p id="help9"></p>
+<div class="line"><button class="primary" id="go9" onclick="run9()">开始摆盘试切</button><small>可在本组结束后停止　·　更改排序无需重新试切</small></div>
+<div id="batch9" hidden>
+<div class="note" id="status9"></div><div class="scroll" id="table9"></div>
+<div id="detail9"></div><div id="errors9"></div>
+</div>
+</section>
+<div class="note" id="msg" hidden></div><section id="result" hidden></section>
+<p>FormPrint 0.9.1 · AGPL-3.0-only · 无担保 · <a href="https://github.com/lilongdi23-hub/FormPrint" target="_blank" rel="noopener noreferrer">获取源码</a> · 完整源码与许可随包提供</p></main>
+<dialog id="settings"><div class="line"><h2>程序设置</h2><button onclick="this.closest('dialog').close()">关闭</button></div><p>路径通常自动识别。自定义安装时，粘贴程序的完整路径。</p>
+<div class="note" id="pathInfo"></div><div class="btns"><button onclick="rescan().catch(error)">重新检测</button><button onclick="browse()">浏览并连接 Bambu Studio</button></div><label>Bambu Studio 主程序<input id="studio" placeholder="C:\Program Files\Bambu Studio\bambu-studio.exe"></label><label>BBL 预设目录（通常留空，可粘贴 profiles、BBL 或 machine 目录）<input id="root" placeholder="…\resources\profiles\BBL"></label><label>OpenSCAD（仅渲染代码时使用）<input id="scad" placeholder="C:\Program Files\OpenSCAD\openscad.com"></label><button onclick="$('connect6').showModal()">AI 与 API Key</button><p id="out"></p><div class="row"><button class="primary" onclick="apply()">保存并重新读取</button></div></dialog>
+<dialog id="sc"><div class="line"><h2>从代码生成部件</h2><button onclick="this.closest('dialog').close()">关闭</button></div><p>请粘贴你信任的独立 OpenSCAD 代码。每次追加一个颜色，保持原始坐标。需要本机已安装 OpenSCAD。</p><textarea id="code" spellcheck="false" placeholder="cube([30, 20, 5]);"></textarea><div class="row"><button class="primary" onclick="scadRun()">渲染并添加</button><button onclick="$('code').value='difference(){ cube([60,28,5]); translate([8,14,-1]) cylinder(h=7,r=3,$fn=64); }'">示例代码</button><button onclick="saveCode()">保存 SCAD</button></div></dialog>
+<dialog id="hy"><div class="line"><h2>效果图建模</h2><button onclick="this.closest('dialog').close()">关闭</button></div><p>选择图片后可用本机混元生成网格，或单独授权 DeepSeek 起草参数化代码。单图无法确定背面和精确尺寸。</p><input type="file" id="pic" accept="image/png,image/jpeg,image/webp"><img id="imgprev" hidden><label>模型最长边（毫米）<input type="number" id="size" value="80"></label><div class="note">摆件与雕塑 · 需要本机另行部署并启动 Hunyuan3D-2 的 /generate 服务，返回无纹理 STL。</div><button class="primary" onclick="generate()">仅发送至本机混元</button>
+<details><summary>规则零件 · 用 DeepSeek 看图起草 OpenSCAD 代码</summary><label>尺寸、用途与结构说明<textarea id="goal" rows="3" placeholder="例如，收纳盒宽 80 mm，壁厚 2 mm，顶部开口…"></textarea></label><label>DeepSeek API Key（留空使用首页密钥）<input type="password" id="visionkey" autocomplete="off"></label><div class="note warn">点击下方按钮将原始图片、最长边和文字说明发送给 DeepSeek 官方 API，可能计费。结果只填入代码编辑器，核查后自行选择渲染。</div><button onclick="vision()">发送图片到 DeepSeek 并起草 ↗</button></details></dialog>
+<dialog id="connect6"><div class="line bar"><h2>AI 与 API Key</h2><button onclick="$('connect6').close()">完成</button></div>
+<p>参数、风险、颜色和试切均在本机完成，无需 API。开启后可在这里发起文字复核，或从「图片转模型」发送规则零件图片起草 OpenSCAD。</p>
+<label><input id="optAI" type="checkbox" onchange="switchAI()"> 本页启用可选 AI 功能</label>
+<div class="ai-tool" hidden><label>DeepSeek API Key<input type="password" id="access6" autocomplete="off" placeholder="仅本次页面有效，关闭功能后清除"></label>
+<label>DeepSeek 模型名<input id="model" value="deepseek-flash"></label><p>填写密钥不会发送请求。请先导入模型，点下方按钮预览摘要，在复核窗口手动发送，可能计费。</p>
+<div class="line"><button class="primary" onclick="$('connect6').close();review()">预览参数复核</button><button onclick="$('access6').value=''">清除密钥</button></div><details><summary>本机混元 3D 服务</summary><label>本机端口<input type="number" id="port" value="8081"></label></details></div></dialog>
+<dialog id="ai"><div class="line"><h2>DeepSeek 复核</h2><button onclick="this.closest('dialog').close()">关闭</button></div><p>点击发送时，仅将以下文字交给 DeepSeek 官方 API，可能计费。不上传模型、图片或代码。建议不会自动应用。</p><textarea id="prompt" rows="8"></textarea><label>API Key（留空使用首页密钥）<input type="password" id="key" autocomplete="off"></label><div class="row"><button class="primary" onclick="ask()">发送并复核</button><button onclick="$('key').value='';$('access6').value=''">清除密钥</button></div><div class="note" id="answer" hidden></div></dialog>
+<dialog id="busy"><h2 id="work"></h2><progress style="margin-top:14px"></progress><button id="stop7" onclick="stop7=true;this.hidden=true" hidden>本轮结束后停止</button></dialog><dialog id="oops"><div class="line"><h2>请检查</h2><button onclick="$('oops').close()">知道了</button></div><div class="note bad" id="why"></div></dialog>
+<script>
+const $=s=>document.getElementById(s),v=s=>$(s).value,esc=x=>String(x??'').replace(/[&<>"']/g,t=>'&#'+t.charCodeAt(0)+';'),fmt=n=>Number(n.toFixed(2)),palette=['#21947A','#F6BB52','#DB6550','#5689D0','#FDFEF9','#765599','#323237','#DA82BF','#829047']
+let parts=[],cat=null,mode=0,options=[],stats={},pref={},mem={},seq=0,last=null,autoAMS=1
+const ids=['machine','nozzle','bed','studio','root','scad','port','model'],cfg=()=>({...Object.fromEntries(ids.map(s=>[s,v(s)])),ams:+v('ams'),port:+v('port')})
+async function api(op,data={}){
+ if(['review','image'].includes(op)){
+   if(!$('optAI').checked)throw Error('当前为无 AI 模式。')
+   data.allowAI=true
+ }
+ const a=await fetch(op,{method:'POST',headers:{'Content-Type':'application/json','X-FormPrint':'1'},body:JSON.stringify(data)})
+ if(!a.ok)throw Error((await a.text()).slice(0,1500));return a.json()
+}
+function error(e){$('why').textContent=e.message||e;$('oops').showModal()}
+async function busy(title,fn){$('work').textContent=title;$('busy').showModal();try{await fn()}catch(e){error(e)}finally{$('busy').close()}}
+$('busy').oncancel=e=>e.preventDefault()
+function msg(t){$('msg').hidden=false;$('msg').textContent=t;$('msg').scrollIntoView({block:'nearest'})}
+function b64(a){let s='';for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode(...a.subarray(i,i+32768));return btoa(s)}
+function decode(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+function parse(a){
+ let t,count=0,d=new DataView(a.buffer,a.byteOffset,a.length)
+ if(a.length>=84&&(count=d.getUint32(80,true))>0&&84+count*50<=a.length){
+ if(count>2200000)throw Error('请先将模型简化至 220 万面以下')
+ t=new Float32Array(count*9);for(let i=0;i<count;i++)for(let j=0;j<9;j++)t[i*9+j]=d.getFloat32(96+i*50+4*j,true)
+ }else{
+ let s=new TextDecoder().decode(a),g=[],re=/\bvertex\s+([-+.\deE]+)\s+([-+.\deE]+)\s+([-+.\deE]+)/gi,m
+ while(m=re.exec(s))g.push(+m[1],+m[2],+m[3])
+ t=new Float32Array(g)
+ }
+ if(!t.length||t.length%9||!t.every(Number.isFinite))throw Error('无法读取三角面，请使用有效 STL。混元接口需返回 STL 二进制文件。')
+ return t
+}
+function binary(t){
+ let a=new Uint8Array(84+50*t.length/9),d=new DataView(a.buffer);d.setUint32(80,t.length/9,true)
+ for(let i=0;i<t.length;i+=9){let k=84+50*(i/9),[x,y,z]=normal(t,i),n=Math.hypot(x,y,z)||1
+ d.setFloat32(k,x/n,true);d.setFloat32(k+4,y/n,true);d.setFloat32(k+8,z/n,true)
+ for(let j=0;j<9;j++)d.setFloat32(k+12+j*4,t[i+j],true)}
+ return a
+}
+function normal(t,i){let x=t[i+3]-t[i],y=t[i+4]-t[i+1],z=t[i+5]-t[i+2],a=t[i+6]-t[i],b=t[i+7]-t[i+1],c=t[i+8]-t[i+2];return [y*c-z*b,z*a-x*c,x*b-y*a]}
+function bounds(ts){
+ let min=[Infinity,Infinity,Infinity],max=min.map(x=>-x)
+ for(const t of ts)for(let i=0;i<t.length;i++){let j=i%3;min[j]=Math.min(min[j],t[i]);max[j]=Math.max(max[j],t[i])}
+ return {min,max,dim:max.map((x,i)=>x-min[i]),center:max.map((x,i)=>(x+min[i])/2)}
+}
+function measure(){
+ if(!parts.length)return {}
+ let ranges=parts.map(x=>x.full?bounds(x.full.flatMap(a=>[a.min,a.max])):bounds([x.t])),b=bounds(ranges.flatMap(a=>[a.min,a.max])),bottom=0,over=0,area=0,facets=0
+ for(const {t,full} of parts){
+ if(full){for(const u of full){facets+=u.n;area+=u.area;over+=u.over;if(u.min[2]<=b.min[2]+.015){bottom+=u.bottom;over-=u.baseOver}}continue}
+ facets+=t.length/9
+ for(let i=0;i<t.length;i+=9){
+ let [x,y,z]=normal(t,i),n=Math.hypot(x,y,z);area+=n/2
+ if(Math.max(t[i+2],t[i+5],t[i+8])<=b.min[2]+.015)bottom+=Math.abs(z)/2
+ else if(z<-.7071*n){
+ let onTop=parts.length>1&&ranges.some(o=>[i,i+3,i+6].every(k=>Math.abs(t[k+2]-o.max[2])<.001&&t[k]>=o.min[0]&&t[k]<=o.max[0]&&t[k+1]>=o.min[1]&&t[k+1]<=o.max[1]))
+ if(!onTop)over+=n/2
+ }
+ }}
+ return {...b,bottom,over,area,facets}
+}
+let yaw=-.44,pitch=.68,drag=null
+function draw(){
+ let c=$('scene'),w=c.clientWidth,h=c.clientHeight,dpr=Math.min(devicePixelRatio,2);c.width=w*dpr;c.height=h*dpr
+ if(!parts.length)return
+ let g=c.getContext('2d');g.scale(dpr,dpr);g.translate(w/2,h/2)
+ let [cx,cy,cz]=stats.center,S=Math.min(w,h)*.84/Math.hypot(...stats.dim),A=Math.cos(yaw),B=Math.sin(yaw),C=Math.cos(pitch),D=Math.sin(pitch)
+ function point(t,i){let x=t[i]-cx,y=t[i+1]-cy,z=t[i+2]-cz,u=x*A-y*B,r=x*B+y*A;return [u*S,-(z*C+r*D)*S,z*D-r*C]}
+ let faces=[],step=Math.max(1,Math.ceil(parts.reduce((a,p)=>a+p.t.length/9,0)/55000))
+ for(let {t,color} of parts){
+ let rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16))
+ for(let i=0;i<t.length;i+=9*step){let p=point(t,i),q=point(t,i+3),r=point(t,i+6)
+ let [x,y,z]=normal(t,i),n=Math.hypot(x,y,z)||1,lum=.74+.26*(.85*z-.4*x-.34*y)/n
+ faces.push([p[2]+q[2]+r[2],p,q,r,rgb.map(v=>Math.round(v*lum+4))])
+ }}
+ const W=c.width,H=c.height,image=g.createImageData(W,H),zz=new Float32Array(W*H).fill(-Infinity),dst=image.data
+ for(let [,p,q,r,col] of faces){
+ let ax=p[0]*dpr+W/2,ay=p[1]*dpr+H/2,ux=(q[0]-p[0])*dpr,uy=(q[1]-p[1])*dpr,vx=(r[0]-p[0])*dpr,vy=(r[1]-p[1])*dpr
+ let det=ux*vy-uy*vx;if(Math.abs(det)<1e-8)continue
+ let l=Math.max(0,Math.floor(ax+Math.min(0,ux,vx))),rt=Math.min(W-1,Math.ceil(ax+Math.max(0,ux,vx))),top=Math.max(0,Math.floor(ay+Math.min(0,uy,vy))),bt=Math.min(H-1,Math.ceil(ay+Math.max(0,uy,vy)))
+ for(let y=top;y<=bt;y++)for(let x=l;x<=rt;x++){
+ let i=y*W+x,u=((x-ax)*vy-(y-ay)*vx)/det,v=((y-ay)*ux-(x-ax)*uy)/det
+ if(u<-.00001||v<-.00001||u+v>1.00001)continue
+ let z=p[2]+u*(q[2]-p[2])+v*(r[2]-p[2]);if(z<=zz[i])continue
+ zz[i]=z;dst[i*4]=col[0];dst[i*4+1]=col[1];dst[i*4+2]=col[2];dst[i*4+3]=255
+ }}
+ g.putImageData(image,0,0)
+}
+$('scene').onpointerdown=e=>{drag=[e.clientX,e.clientY];e.target.setPointerCapture(e.pointerId)}
+$('scene').onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];draw()}
+$('scene').onlostpointercapture=()=>drag=null;window.onresize=draw
+function append(t,name){undo6=null;colorLog="";let i=parts.length;if(i>=64)throw Error('最多导入 64 个分色组，请先分盘')
+ let a=mem[key()]?.[i]||{};parts.push({name,t,fil:a.fil||cat?.default,color:a.color||palette[i%palette.length],noz:a.noz||1,brand:a.brand||'',price:a.price||''})}
+function demo(){auto8=true;if(parts.length&&!confirm('替换当前模型为示例？'))return;parts=[];manual={};support6=null
+ function box(x,y,z,w,h,d){let ps=[[x,y,z],[x+w,y,z],[x+w,y+h,z],[x,y+h,z],[x,y,z+d],[x+w,y,z+d],[x+w,y+h,z+d],[x,y+h,z+d]]
+ return [0,2,1,0,3,2,4,5,6,4,6,7,0,1,5,0,5,4,1,2,6,1,6,5,2,3,7,2,7,6,3,0,4,3,4,7].flatMap(i=>ps[i])}
+ append(new Float32Array(box(0,0,0,62,34,5)),'样件 · 底座')
+ if(v('machine')==='X2D')append(new Float32Array([...box(11,8,5,8,18,1.2),...box(26,8,5,8,13,1.2),...box(41,8,5,8,9,1.2)]),'样件 · 浮雕')
+ render()
+}
+async function importCAD(f,ext){
+ if(!await api('cadStatus')){
+ if(!confirm('首次使用 CAD 需要从 registry.npmjs.org 下载 occt-import-js 0.0.23（含 Open CASCADE，LGPL 2.1），约 4.4 MB。只下载组件，不上传模型。是否安装？'))throw Error('已取消。也可先将模型转换为 STL 或 3MF。')
+ await api('installCAD')
+ }
+ const buffer=await f.arrayBuffer()
+ return await new Promise((resolve,reject)=>{
+  const worker=new Worker('reader.js')
+  const end=(err,t)=>{clearTimeout(timer);worker.terminate();if(err)reject(Error(err));else resolve(t)}
+  const timer=setTimeout(()=>end('CAD 网格化超时，请简化装配体。'),240000)
+  worker.onmessage=e=>end(e.data.error,e.data.t)
+  worker.onerror=e=>end('CAD 组件加载失败，请检查 CAD/reader.js 及用户目录中的组件。'+(e.message||''))
+  worker.postMessage({buffer,ext},[buffer])
+ })
+}
+function importOBJ(text){
+ let pts=[],list=[]
+ for(let line of text.split(/\r?\n/)){
+  let [kind,...a]=line.split('#')[0].trim().split(/\s+/)
+  if(kind==='v'){if(a.length<3)throw Error('OBJ 顶点不完整');pts.push(a.slice(0,3).map(Number))}
+  if(kind==='f'){
+   let face=a.map(s=>{let n=Number(s.split('/')[0]),v=pts[n<0?pts.length+n:n-1];if(!v)throw Error('OBJ 面引用的顶点不存在');return v})
+   for(let i=2;i<face.length;i++){if(list.length>=2200000*9)throw Error('OBJ 网格超过 220 万面');list.push(...face[0],...face[i-1],...face[i])}
+  }
+ }
+ return new Float32Array(list)
+}
+function checkMesh(t){
+ if(!t.length||t.length%9||!t.every(Number.isFinite))throw Error('未读取到有效三角面。请确认源文件含三维实体。')
+}
+function attach3mf(res,name,notes){
+ if(res.paint&&!confirm('文件包含面级颜色、涂色或纹理。当前仅保留几何及部件基础色，不保留画笔涂色。想减色请取消并用上方“手办专用”入口。继续导入几何？'))return
+ if(res.skipped)notes.push('已跳过不可打印对象或非实体修改器。')
+ let grouped=new Map()
+ for(let x of res.meshes){
+   let t=new Float32Array(decode(x.points).buffer);checkMesh(t)
+   const id=x.slot+'-'+x.color
+   if(!grouped.has(id))grouped.set(id,{...x,ts:[],full:[]})
+   grouped.get(id).ts.push(t);delete x.points;grouped.get(id).full.push(x)
+ }
+ let groups=[...grouped.values()]
+ if(groups.length>1&&(groups.length+parts.length>64||$('one').checked)){
+   if(!$('one').checked&&!confirm('有 '+groups.length+' 个分色组，超出当前可用数量。是否合并为单色几何？'))return
+   groups=[{name,ts:groups.flatMap(g=>g.ts),full:groups.flatMap(g=>g.full)}]
+   notes.push('已合并为一个单色部件。')
+ }
+ for(let x of groups){
+  let t=new Float32Array(x.ts.reduce((a,b)=>a+b.length,0)),at=0
+  for(let m of x.ts){t.set(m,at);at+=m.length}
+  append(t,x.ts.length>1?name+' · 合并 '+x.ts.length+' 个网格':x.name)
+  const part=parts.at(-1);part.full=x.full
+  if(/^#[0-9a-f]{6}$/i.test(x.color||''))part.color=x.color
+  const match=cat?.materials.find(a=>a.id===x.fil)
+  part.fil=match?.id||cat?.default;part.brand='';part.price='';part.noz=1
+  if(!match&&x.fil)notes.push('原预设 '+x.fil+' 与当前列表不匹配。已选本机默认耗材，请修改。')
+ }
+ notes.push('3MF 按装配坐标和基础色导入，同一耗材编号和颜色合并。新工程使用本机预设，初始均分配给主喷嘴，请确认外置料及打印板。')
+}
+async function addFiles(files){
+ const list=Array.from(files);let notes=[]
+ if(!list.length)return
+ $('work').textContent='正在本机读取模型…';$('busy').showModal()
+ const prev=parts.length
+ try{
+ for(const f of list){
+ if(!/\.3mf$/i.test(f.name)&&f.size>110*1024*1024)throw Error('单文件超过 110 MB，请先简化模型')
+ const ext=f.name.toLowerCase().split('.').pop()
+ if(ext==='scad'){$('code').value=await f.text();$('busy').close();$('sc').showModal();break}
+ if(ext==='3mf'){
+   if(f.size>1024**3)throw Error('3MF 压缩包超过 1 GiB。')
+   $('work').textContent='正在本机读取 3MF，较大模型可能需要几分钟…'
+   const load=async plate=>{let z=await fetch('mesh',{method:'POST',headers:{'X-FormPrint':'1','X-Plate':String(plate)},body:f});if(!z.ok)throw Error(await z.text());return z.json()}
+   let res=await load(0)
+   if(res.plates){
+    let s=prompt('请选择需要导入的盘号，输入数字即可。\n'+res.plates.join('\n'),'1')
+    if(s===null)continue
+    let plate=Number(s)
+    if(!Number.isInteger(plate)||plate<1||plate>res.plates.length)throw Error('盘号无效，请在列出的盘号中选择。')
+    res=await load(plate)
+   }
+   for(const x of res.meshes)cached.add(x.id)
+   attach3mf(res,f.name,notes)
+   if(res.meshes.reduce((a,x)=>a+x.n,0)>1000000){
+   $('compare').checked=false;$('breakdown').checked=false;$('breakdown').disabled=true
+   notes.push('大型 3MF 已保留完整几何。画面为稀疏抽样，可能出现空隙。已关闭试切对比以节省时间，可手动开启。请在 Studio 中核对完整表面。')}
+   continue
+ }
+ let t
+ if(ext==='stl')t=parse(new Uint8Array(await f.arrayBuffer()))
+ else if(['step','stp','iges','igs','brep'].includes(ext)){
+   t=await importCAD(f,ext);notes.push('CAD 曲面已转成单色三角网格，保留装配位置。请核对尺寸和薄壁。')
+ }else if(ext==='obj'){
+   t=importOBJ(await f.text());notes.push('OBJ 按毫米读取三角面或凸多边形，未加载贴图或 MTL。请核对尺寸。')
+ }else if(ext==='svg'||ext==='dxf'){
+   let h=prompt('将闭合平面轮廓拉伸为实体。请输入厚度（毫米）','3')
+   if(h===null)continue
+   if(!(+h>0&&+h<=260))throw Error('厚度需大于 0 且不超过 260 mm')
+   t=parse(decode(await api('drawing',{scad:v('scad'),fileType:ext,height:+h,image:b64(new Uint8Array(await f.arrayBuffer()))})))
+   notes.push('已按 '+h+' mm 厚度拉伸。请核实图纸单位、比例与内部孔洞。')
+ }else throw Error('请选择支持的模型格式。DWG、PDF 或图片无法直接作为实体导入。')
+ checkMesh(t);append(t,f.name)
+ }
+ }catch(e){parts.length=prev;error(e)}finally{
+ $('busy').close();render();$('file').value=''
+ if(parts.length>prev){$('imported').textContent=[...new Set(notes)].join('\n');$('imported').hidden=!notes.length}
+ }
+}
+async function browse(){
+ try{const f=await api('choose');if(f){$('studio').value=f;$('root').value='';await apply()}}catch(e){error(e)}
+}
+async function rescan(){
+ $('studio').value='';$('root').value=''
+ const a=await api('settings');$('studio').value=a.studio||''
+ if($('settings').open)$('settings').close()
+ await refresh()
+ if(cat?.studio)await save(true)
+}
+function sourceInfo(c){
+ const found=!!c.studio
+ if(found)$('studio').value=c.studio
+ $('connection').hidden=found
+ $('statusText').textContent=(!found?'尚未找到切片程序。可先导入模型。请打开 Bambu Studio 并点「重新检测」，或选择 bambu-studio.exe。':'')
+ $('pathInfo').textContent='切片程序　'+(c.studio||'未找到')+'\n预设位置　'+c.source
+}
+$('file').onchange=e=>addFiles(e.target.files)
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('hover')}
+$('drop').ondragleave=()=>$('drop').classList.remove('hover')
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('hover');addFiles(e.dataTransfer.files)}
+function scadRun(){busy('正在本机渲染…',async()=>{let s=await api('scad',{...cfg(),code:v('code')});append(parse(decode(s)),'SCAD 部件 '+(parts.length+1));$('sc').close();render()})}
+$('pic').onchange=e=>{let f=e.target.files[0];if(f){$('imgprev').src=URL.createObjectURL(f);$('imgprev').hidden=false}}
+async function saveMesh(){if(!parts.length)return;
+ let p=parts.at(-1),blob
+ if(p.full){let z=await fetch('full',{method:'POST',headers:{'X-FormPrint':'1'},body:JSON.stringify({refs:p.full.map(y=>y.id)})});if(!z.ok)return error(await z.text());blob=await z.blob()}else blob=new Blob([binary(p.t)],{type:'model/stl'})
+ let a=document.createElement('a');a.download='FormPrint-part'+parts.length+'.stl';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+function saveCode(){let a=document.createElement('a');a.download='FormPrint.scad';a.href=URL.createObjectURL(new Blob([v('code')],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+function vision(){let f=$('pic').files[0];if(!f||f.size>=15*1024*1024||!(+v('size')>0))return error('请选择小于 15 MB 的图片并输入目标最长边。')
+ if(!(v('visionkey').trim()||v('access6').trim()))return error('请填写 API Key。')
+ if(v('code').trim()&&!confirm('将覆盖编辑器里的代码草稿。继续发送图片吗？'))return
+ busy('等待 DeepSeek 生成代码草稿…',async()=>{
+ try{let s=await api('review',{image:b64(new Uint8Array(await f.arrayBuffer())),model:v('model'),key:v('visionkey').trim()||v('access6').trim(),prompt:'目标最长边 '+v('size')+' mm。'+v('goal')})
+ let block=s.match(/\x60{3}[^\n]*\n([\s\S]*?)\x60{3}/);$('code').value=(block?block[1]:s).trim();$('hy').close();$('sc').showModal()}finally{$('visionkey').value=''}
+ })}
+function generate(){busy('等待本地混元生成网格…',async()=>{
+ let f=$('pic').files[0],size=+v('size')
+ if(!f||f.size>=15*1024*1024||!(size>0&&size<=260))throw Error('请选择小于 15 MB 的图片，并指定 0 至 260 mm 内的最长边')
+ let raw;try{raw=await api('image',{port:+v('port'),image:b64(new Uint8Array(await f.arrayBuffer()))})}catch(e){throw Error('请先启动 Hunyuan3D-2 服务并核对端口。\n'+e.message)}
+ let t=parse(decode(raw)),b=bounds([t]),scale=size/Math.max(...b.dim)
+ for(let i=0;i<t.length;i++)t[i]=(t[i]-b.min[i%3])*scale
+ append(t,'混元 · '+size+' mm');$('hy').close();render();msg('已按最长边缩放。请检查模型朝向、薄壁、悬空和网格封闭性，必要时先在 Studio 中修复。')
+})}
+const key=()=>v('machine')+'/'+v('nozzle')
+function remember(){if(parts.length)mem[key()]=parts.map(({fil,color,noz,brand,price})=>({fil,color,noz,brand,price}))}
+async function refresh(reset=false){
+ if(reset){auto8=true;manual={};support6=null;undo6=null;colorLog=""}
+ const ticket=++seq,a=single9();supply9();$('demoBtn').textContent=a?'试用单色样件':'试用双色样件'
+ $('feed').textContent=supply()
+ cat=null;$('error').hidden=true;$('ver').textContent='正在读取本机预设…';plan()
+ try{let c=await api('catalog',cfg());if(ticket!==seq)return;cat=c;sourceInfo(c)
+ for(let [i,x] of parts.entries()){let a=mem[key()]?.[i];if(reset){x.fil=a?.fil||cat.default;x.noz=a?.noz||1;x.brand=a?.brand||'';x.price=a?.price||''}
+ if(single9())x.noz=1;if(!cat.materials.some(y=>y.id==x.fil))x.fil=cat.default}
+ $('ver').textContent='BBL 预设包 '+(cat.version||'本地')+'　·　'+cat.materials.length+' 款耗材'
+ }catch(e){if(ticket!==seq)return;$('connection').hidden=false;$('statusText').textContent='请先安装并启动 Bambu Studio，或选择程序及 BBL 目录。';$('ver').textContent='请核对本机预设';$('error').hidden=false;$('error').textContent=e.message+'。请在「程序设置」核对路径。'}
+ render()
+}
+function slots(){
+ $('npart').textContent=parts.length?parts.length+' 个部件':'导入后可选耗材'
+ $('slots').innerHTML=parts.map((x,i)=>{
+ let o=cat?.materials.find(y=>y.id==x.fil)
+ return `<div class="slot"><small>${i+1}　${esc(x.name)}</small><input type="color" title="线材颜色" value="${esc(x.color)}" onchange="parts[${i}].color=this.value;draw();plan()">
+ <select title="耗材预设" onchange="parts[${i}].fil=this.value;slots();plan()">${(cat?.materials||[]).map(y=>`<option value="${esc(y.id)}" ${x.fil===y.id?'selected':''}>${esc(y.id.split(' @')[0])}</option>`).join('')}</select>
+ <select title="喷嘴分配" onchange="parts[${i}].noz=+this.value;plan()" ${single9()?'disabled':''}><option value="1">主喷嘴</option><option value="2" ${x.noz===2?'selected':''}>副 · 外置</option></select>
+ <button title="移除部件" onclick="undo6=null;colorLog='';parts.splice(${i},1);render()">×</button>
+ ${paletteMenu8(i)}${o?`<small>${esc(o.type)}　·　首组喷嘴 ${esc(o.temp)} °C　·　首组流量上限 ${esc(o.flow)} mm³/s</small>`:''}</div>`
+ }).join('')
+ $('brands').innerHTML=parts.map((x,i)=>`<div class="row"><b>${i+1}</b><input placeholder="厂商 / 系列" value="${esc(x.brand)}" onchange="parts[${i}].brand=this.value;plan()"><input placeholder="元 / kg" type="number" min="0" value="${esc(x.price)}" onchange="parts[${i}].price=this.value;plan()"></div>`).join('')
+}
+const cached=new Set()
+function releaseUnused(){
+ const active=new Set(parts.flatMap(p=>p.full?.map(x=>x.id)||[])),refs=[...cached].filter(x=>!active.has(x))
+ if(refs.length){refs.forEach(k=>cached.delete(k));api('release',{refs}).catch(()=>{})}
+}
+function render(){ready8='';if(!parts.length)auto8=true;releaseUnused();if(!parts.length)$('imported').hidden=true;if(!parts.length)manual={};stats=measure();$('empty').hidden=!!parts.length;$('stlsave').hidden=!parts.length
+ $('stats').textContent=parts.length?stats.dim.map(fmt).join(' × ')+' mm　·　'+stats.facets.toLocaleString()+' 面'+(stats.facets>42000?'（抽样预览）':''):''
+ slots();draw();plan()
+}
+const modes=['均衡','外观','强度','省料','装配']
+const tr={wall_loops:'墙层数',wall_generator:'墙生成器',layer_height:'层高 mm',outer_wall_speed:'外墙速度 mm/s',sparse_infill_density:'填充密度',sparse_infill_pattern:'填充图案',enable_support:'生成支撑',support_type:'支撑类型',brim_type:'裙边类型',top_shell_layers:'顶部层数',bottom_shell_layers:'底部层数',brim_width:'裙边宽度 mm',seam_position:'接缝位置'}
+const names={classic:'经典',arachne:'Arachne',aligned:'对齐',back:'后方',gyroid:'螺旋体',grid:'网格','tree(auto)':'树状自动',outer_only:'仅外侧',auto_brim:'自动'}
+function show(k,x){if(k==='enable_support')return +x?'开启':'关闭';if(Array.isArray(x))return x.join(' / ');return names[x]||x}
+let support6=null,heatList=[],heatNote='',colorLog=''
+const material6=x=>cat?.materials.find(m=>m.id===x.fil)
+function heatNames(){
+ let b=cat.plateKey
+ return {nozzle_temperature_initial_layer:'首层喷嘴 °C',nozzle_temperature:'其余层喷嘴 °C',[b+'_initial_layer']:'首层热床 °C',[b]:'其余层热床 °C',chamber_temperatures:'目标腔温 °C',fan_min_speed:'模型风扇最低 %',fan_max_speed:'模型风扇最高 %',additional_cooling_fan_speed:'辅助风扇 %',overhang_fan_speed:'悬垂风扇 %',close_fan_the_first_x_layers:'前几层关风扇'}
+}
+function shared7(k){return heatList.length>1&&(k===cat.plateKey||k===cat.plateKey+'_initial_layer'||support6&&k==='additional_cooling_fan_speed')}
+function common7(k){
+ let fan=k==='additional_cooling_fan_speed'
+ let fields=(fan?heatList:parts).map(x=>material6(x)?.thermal[k]).filter(Boolean)
+ let x=parts[0],min=Math.max(0,...fields.map(f=>f.min)),max=Math.min(110,...fields.map(f=>f.max))
+ if(!fan&&support6&&heatList.some(x=>material6(x)?.type==='PLA'))max=Math.min(60,max)
+ let rec=fan?Math.min(...fields.map(f=>+f.v)):fields[0]?.v
+ if(!fan&&support6&&['Textured PEI Plate','High Temp Plate'].includes(v('bed'))&&min<=60&&max>=60&&['PLA','PETG'].every(t=>heatList.some(x=>material6(x)?.type===t)))rec=60
+ let val=x?.tune?.[k]??String(rec)
+ return {min,max,rec,val}
+}
+function sharedPanel7(){
+ if(!cat.plateKey||heatList.length<2)return ''
+ let html='<div class="shared7"><b>整盘共用设置</b><p>PLA 与 PETG 搭配时，若 PEI 主体调节范围允许，则优先试用 60°C。该值仅为折中试印值，PETG 可能附着不足。其他配对按主体预设检查。界面料不单独加热床。含 PLA 的异料组合上限 60°C 是本软件保守限制。'+(support6?'辅助风扇吹整盘，建议采用两卷中较低的值。模型风扇和喷嘴温度仍按出料材料切换。':'')+'</p>'
+ for(let [k,label] of Object.entries(heatNames())){
+ if(!shared7(k)||!material6(parts[0])?.thermal[k])continue
+ let {min,max,rec,val}=common7(k)
+ html+='<label class="line">'+label+'<small>原厂参考（非目标） '+heatList.map(x=>material6(x)?.thermal[k]?.v??'—').join(' / ')+'</small><input type="number" step="1" min="'+min+'" max="'+max+'" data-shared="'+k+'" data-heat="'+k+'" data-i="0" style="width:85px" value="'+esc(val)+'" oninput="heatEdit(this)"></label><small>'+(min>max?'无共同范围，请分盘':rec>max?'主体预设超过共用上限，请改用同材支撑或已验证组合。':'建议 '+rec+'，可调 '+min+'–'+max)+'</small>'
+ }
+ return html+'<p>请核对界面料没有直接接触热床，特别是擦料塔首层。请先打印小样。</p><button class="sm" onclick="resetShared7()">恢复共用建议</button></div>'
+}
+function resetShared7(){for(let x of heatList)for(let k in x.tune)if(shared7(k))delete x.tune[k];plan()}
+function submitted7(x){
+ let tune={...x.tune}
+ for(let k of Object.keys(heatNames()))if(shared7(k)&&material6(x)?.thermal[k])tune[k]=common7(k).val
+ return {...x,tune}
+}
+let src7=null,lock7=new Set(),map7=[],rows7=[],stop7=false
+function max7(){return Math.min(src7.colors.length,4*(+v('ams'))+1)}
+function tag7(i){return (i+1)+' '+swatch(src7.colors[i])}
+async function load7(el){
+ let f=el.files[0];if(!f)return
+ el.value='';$('work7').hidden=true
+ busy('本机解析逐面色号与网格连接…',async()=>{
+ let q=await fetch('paint7',{method:'POST',headers:{'X-FormPrint':'1'},body:f})
+ if(!q.ok)throw Error(await q.text())
+ src7=await q.json();lock7.clear();rows7=[];results7()
+ $('work7').hidden=false;$('status7').hidden=true
+ $('summary7').textContent=f.name+'　·　'+src7.machine+'　·　'+src7.fil+'　·　'+src7.bed+'　·　热床 '+src7.temp+'°C　·　'+src7.total.toLocaleString()+' 面　·　'+src7.colors.length+' 色'
+ $('clean7').checked=false;$('clean7').disabled=!src7.small
+ $('piece7').textContent='共 '+src7.groups.length+' 个独立区域，符合清理条件的顶点数 '+src7.small+'。小区域可能是有意独立的零件，默认保留。'
+ let detail=src7.detail
+ $('detail7').textContent=!detail?'已旋转或缩放的工程请手动检查薄壁。':detail.total?'48 个水平截面抽样发现 '+detail.total+' 处独立细轮廓，局部高度约 '+detail.levels.join('、')+' mm。请查线宽和支撑预览。结果可能包含孔、尖角或重复截面，不是精确壁厚。':'水平抽样未发现特别细的独立轮廓，不能排除薄壁。'
+ original7();refresh7()
+ })
+}
+function refresh7(){
+ if(!src7||single9())return
+ let n=Math.max(2,max7());$('num7').innerHTML=Array.from({length:n-1},(_,i)=>'<option>'+(2+i)+'</option>').join('')
+ $('num7').value=Math.min(5,n);suggest7()
+}
+function original7(){
+ $('layer7').value=src7.layer;$('walls7').value=src7.walls;$('speed7').value='';$('support7').value=''
+ $('why7').textContent='沿用原始层高、速度和支撑。原工程支撑'+(+src7.support?'开启':'关闭')+'。改层高后按原壳厚换算顶底层数。'
+}
+function fine7(){
+ $('layer7').value=Math.min(+src7.layer,+v('nozzle')*.4).toFixed(2)
+ $('walls7').value=Math.max(3,+src7.walls);$('speed7').value=80;$('support7').value='tree(auto)'
+ $('why7').textContent='斜面细节采用不高于喷嘴直径 40% 的层高，至少 3 道墙，外墙限速 80。树状支撑仍需检查手指、篮网和面部接触点。薄于一条线宽的细节可能丢失。'
+}
+function recommend7(n){
+ let cols=src7.colors.map(distance6),wt=src7.counts,kept=[...lock7]
+ if(kept.length>n)throw Error('锁定数超过目标色数，请减少锁定。')
+ let dist=(i,j)=>Math.hypot(...cols[i].map((a,k)=>a-cols[j][k]))
+ const choose=score=>{
+ let best=-1,val=0
+ for(let i=0;i<wt.length;i++){let f=score(i);if(!kept.includes(i)&&f>val&&wt[i]){best=i;val=f}}
+ if(best>=0&&kept.length<n)kept.push(best)
+ }
+ let rgb=src7.colors.map(c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255))
+ let chroma=i=>Math.hypot(cols[i][1],cols[i][2])
+ let pale=i=>cols[i][0]>.73&&chroma(i)<.075
+ let dark=i=>cols[i][0]<.30&&chroma(i)<.045
+ let warm=i=>{let [r,g,b]=rgb[i];return r>.66&&r>g+.09&&g>b+.04&&g>.44&&r-g<.38}
+ let strong=i=>chroma(i)>.125
+ if(!kept.some(pale))choose(i=>pale(i)?cols[i][0]**2:0)
+ if(!kept.some(strong))choose(i=>strong(i)?chroma(i)*Math.pow(wt[i],.22):0)
+ if(n>=3&&!kept.some(dark))choose(i=>dark(i)?1-cols[i][0]:0)
+ if(n>=4&&!kept.some(warm))choose(i=>warm(i)?wt[i]:0)
+ if(kept.length<n)choose(i=>wt[i])
+ if(!kept.length)kept.push(wt.indexOf(Math.max(...wt)))
+  while(kept.length<n){
+ let score=cols.map((_,i)=>kept.includes(i)?-1:Math.min(...kept.map(j=>dist(i,j)))*Math.pow(wt[i]/src7.total,.16))
+ kept.push(score.indexOf(Math.max(...score)))
+ }
+ return cols.map((_,i)=>{
+ if(kept.includes(i))return i
+ let set=kept
+ if(n===2&&kept.some(pale)&&kept.some(strong))return kept.find(strong(i)||cols[i][1]>.08&&cols[i][0]<.39?strong:pale)
+ let wood=j=>{let [r,g,b]=rgb[j];return r>.32&&r<.68&&g>.16&&g>b*1.24&&r>1.28*g&&r<2.15*g}
+ let red=j=>rgb[j][0]>.3&&rgb[j][0]>rgb[j][1]*3&&rgb[j][0]>rgb[j][2]*2
+ if(wood(i)&&kept.some(wood))set=kept.filter(wood)
+ else if(red(i)&&kept.some(red))set=kept.filter(red)
+ else if(strong(i)&&kept.some(strong))set=kept.filter(strong)
+ else if(chroma(i)<.04&&kept.some(pale)&&cols[i][0]>.63)set=kept.filter(pale)
+ return set.reduce((a,b)=>dist(i,a)<=dist(i,b)?a:b)
+ })
+}
+function suggest7(){try{map7=recommend7(+v('num7'));draw7()}catch(e){error(e)}}
+function clearLocks7(){lock7.clear();suggest7()}
+function keys7(m){return [...new Set(m)].sort((a,b)=>a-b)}
+function candidate7(m){
+ let keys=keys7(m),w=keys.map(k=>m.reduce((a,t,i)=>a+(t===k?src7.counts[i]:0),0))
+ return w.indexOf(Math.max(...w))
+}
+function lockColor7(i,on){
+ if(on&&lock7.size>=+v('num7')){draw7();return error('已锁满，先提高目标色数。')}
+ if(on)lock7.add(i);else lock7.delete(i)
+ suggest7()
+}
+function draw7(){if(batch9)$('batch9').hidden=true;
+ let keys=keys7(map7)
+ $('palette7').innerHTML=map7.map((j,i)=>'<tr><td><label><input type="checkbox" '+(lock7.has(i)?'checked':'')+' onchange="lockColor7('+i+',this.checked)">'+tag7(i)+'</label></td><td>'+(100*src7.counts[i]/src7.total).toFixed(1)+'%</td><td><span class="chip6" style="background:'+src7.colors[j]+'"></span><select style="width:130px" '+(keys.includes(i)?'disabled':'')+' onchange="map7['+i+']=+this.value;draw7()">'+keys.map(k=>'<option value="'+k+'" '+(k===j?'selected':'')+'>'+(k+1)+' '+esc(src7.colors[k])+'</option>').join('')+'</select></td></tr>').join('')
+ $('swatches7').innerHTML=keys.map((k,i)=>'<p>耗材 '+(i+1)+'　'+tag7(k)+'　← 原色号 '+map7.map((a,b)=>a===k?b+1:0).filter(Boolean).join('、')+'</p>').join('')
+ $('right7').innerHTML=keys.map((k,i)=>'<option value="'+i+'">耗材 '+(i+1)+' · '+esc(src7.colors[k])+'</option>').join('')+(keys.length<=+v('ams')*4?'<option value="-1">全部主喷嘴</option>':'')
+ $('right7').value=candidate7(map7)
+}
+function changes7(){
+ let h=+v('layer7'),w=+v('walls7'),s=+v('speed7'),mode=v('support7'),o={}
+ if(!cat||h<+cat.min||h>+cat.max||!Number.isInteger(w)||w<1||w>30)throw Error('请核对层高和墙层数。')
+ if(h!=src7.layer){o.layer_height=String(h);for(let k of ['top_shell_layers','bottom_shell_layers'])o[k]=String(Math.ceil(+src7[k]*+src7.layer/h-1e-6))}
+ if(w!=src7.walls)o.wall_loops=String(w)
+ if(v('speed7')!==''){if(!Number.isInteger(s)||s<1||s>500)throw Error('外墙限速应为 1–500 整数');o.outer_wall_speed=src7.speed.map(x=>String(Math.min(s,+x)))}
+ if(mode){o.enable_support=mode==='off'?'0':'1';if(mode!=='off')o.support_type=mode}
+ return o
+}
+function results7(){
+ let price=Math.max(0,+v('price7')),rows=rows7.map((x,i)=>({...x,i})).sort((a,b)=>(a.seconds||1e12)-(b.seconds||1e12))
+ $('results7').innerHTML=!rows.length?'':'<table><thead><tr><th>色数 / 副喷嘴</th><th>用时</th><th>总克数</th><th>元</th><th>换料</th><th>工程</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+x.colors.length+' 色 · '+(x.nozzles.indexOf("2")<0?'无':swatch(x.colors[x.nozzles.indexOf("2")]))+'</td><td>'+(x.seconds?Math.floor(x.seconds/3600)+'时'+Math.floor(x.seconds/60%60)+'分':'未试切')+'</td><td>'+(x.grams?x.grams.toFixed(1):'—')+'</td><td>'+(x.grams?(x.grams*price/1000).toFixed(2):'—')+'</td><td>'+(x.swaps??'—')+'</td><td><button onclick="open7('+x.i+',true)">打开</button><button onclick="open7('+x.i+',false)">文件夹</button></td></tr><tr><td colspan="6">'+x.colors.map(swatch).join('　')+'　'+esc(x.height)+' mm · '+x.faces.toLocaleString()+' 面 '+(x.bedVerified?'· 热床核对 '+x.bedVerified.join('/')+' °C':'')+' '+esc(x.warning||'')+'</td></tr>').join('')+'</tbody></table>'
+}
+function open7(i,open){api('open',{id:rows7[i].id,studio:v('studio'),open}).catch(error)}
+function run7(kind){
+ if(kind!=='colors'&&keys7(map7).length>max7())return error('请按当前 AMS 数量重新推荐颜色。');if(v('machine')!=='X2D'||src7.machine!=='Bambu Lab X2D '+v('nozzle')+' nozzle'||v('bed')!==src7.bed)return error('请先在顶部选用原工程的机型、喷嘴和打印板。')
+ let jobs=[]
+ if(kind==='colors'){
+ for(let n=Math.max(2,lock7.size);n<=Math.min(5,max7());n++){let m=recommend7(n);jobs.push([m,candidate7(m)])}
+ }else if(kind==='slots'){
+ keys7(map7).forEach((_,i)=>jobs.push([map7,i]))
+ }else jobs.push([map7,+v('right7')])
+ if(!jobs.length)return error('没有可比较的色数。')
+ if(jobs.length>1&&!confirm('将串行试切 '+jobs.length+' 次并分别保存。大文件可能需要较长时间和磁盘空间，是否继续？'))return
+ stop7=false
+ busy('准备手办工程…',async()=>{
+ let changes=changes7(),errors=[]
+ $('stop7').hidden=jobs.length===1
+ $('status7').hidden=false
+ try{
+ for(let [i,[map,right]] of jobs.entries()){
+ if(stop7)break
+ $('work').textContent=(kind==='quick'?'重载工程':'正在试切')+' '+(i+1)+' / '+jobs.length+' · '+keys7(map).length+' 色'
+ try{
+ let r=await api('palette7',{...cfg(),id:src7.id,compare:kind!=='quick',changes,report:JSON.stringify({map,right,clean:$('clean7').checked})})
+ rows7.push(r);results7()
+ }catch(e){errors.push('方案 '+(i+1)+' · '+e.message)}
+ }
+ $('status7').textContent=(stop7?'已停止后续任务。':'本次处理结束。')+'下表为本次导入的历史结果，按用时排序。'+errors.join('\n')
+ $('status7').className='note '+(errors.length?'bad':'')
+ }finally{$('stop7').hidden=true}
+ })
+}
+function heatPanel(){
+ let box=$('heat')
+ box.hidden=!cat||!parts.length
+ if(box.hidden){if(!parts.length)support6=null;return}
+ let main=material6(parts[0]),x2=v('machine')==='X2D',t=main?.type
+ let picks=x2?cat.materials.filter(x=>t==='PLA'?/^Bambu (PETG HF|PETG Basic|Support For PLA) @/.test(x.id):t==='PETG'&&/^Bambu PLA Basic @/.test(x.id)):[]
+ if(!picks.find(x=>x.id===support6?.fil)){if(support6){manual.enable_support='1';$('route8').textContent='原界面料与当前主体不匹配，已切换为同材支撑。'}support6=null}
+ heatList=[...parts,...(support6?[support6]:[])]
+ let html='<h3>材料与环境</h3><p>当前板材和耗材预设是推荐起点。改动仅用于这次工程，切换材料后需重新核对。'+(x2?'X2D 共用热床和腔体。腔温 0 表示不请求主动加热。':'仅显示设备与耗材预设提供的环境参数。')+'</p>'
+ if(x2)html+='<label>副喷嘴外置料盘<select id="interface6" onchange="setSupport6(this.value)"><option value="">同材支撑 / 副喷嘴用于模型或空闲</option>'+picks.map(x=>'<option value="'+esc(x.id)+'" '+(support6?.fil===x.id?'selected':'')+'>仅支撑界面 · '+esc(x.id.split(' @')[0])+'</option>').join('')+'</select></label><p>'+(support6?'板温或冷却要求可能冲突，不建议用异料打印支撑主体，只建议打印接触层。主体材料打印支撑主体，副喷嘴打印接触层。上下 Z 间距和顶部界面间距均为 0 mm，顶部 3 层。擦料塔起点 X60 Y190，将强制试切。请试印确认粘接与可剥离性。':picks.length?'选专用界面料会开启支撑。先把模型颜色分配到主喷嘴，副喷嘴只能装一卷。':'该主体暂无验证过的界面配对，建议同材支撑。')+'</p>'
+ if(support6)html+='<label>界面料颜色 <input title="副喷嘴界面料颜色" type="color" value="'+esc(support6.color)+'" onchange="support6.color=this.value;plan()"></label>'+paletteMenu8(-1)
+ for(let [i,x] of heatList.entries()){
+ let a=material6(x);if(!a)continue
+ let id=[a.id,v('bed'),v('machine'),v('nozzle')].join('|')
+ if(x.heatId!==id){x.heatId=id;x.tune={}}
+ let why=({PLA:'注重细节与悬垂冷却，避免腔内积热。高风速可能降低层间结合。',PETG:'保留首层附着和层间结合。拉丝先排查受潮，慎用强风。',PC:'减少温差和翘边，优先保持原厂腔温、热床与冷却策略。大件建议检查外侧裙边。',ABS:'降低冷却突变，检查腔温与边角附着。',ASA:'保持腔温稳定，检查翘边与附着。'})[a.type]||'按线材说明核对干燥要求及进料路径。'
+ html+='<details '+(!i||x.interface?'open':'')+'><summary>'+ (i+1)+' · '+(x.interface?'支撑界面':x.noz===2?'副喷嘴':'主喷嘴')+'　'+esc(x.fil.split(' @')[0])+'</summary><p>'+why+'</p><table><thead><tr><th>参数</th><th>推荐</th><th>本次写入</th></tr></thead><tbody>'
+ for(let [k,label] of Object.entries(heatNames())){
+ let f=a.thermal[k];if(!f||shared7(k))continue
+ html+='<tr><td>'+label+'</td><td>'+f.v+'</td><td><input style="width:86px" aria-label="'+label+'" data-heat="'+k+'" data-i="'+i+'" type="number" step="1" min="'+f.min+'" max="'+f.max+'" '+(f.min===f.max?'disabled':'')+' value="'+esc(x.tune[k]??f.v)+'" oninput="heatEdit(this)"><small> '+(f.max===0?'不加热':f.min+'–'+f.max)+'</small></td></tr>'
+ }
+ html+='</tbody></table><button class="sm" onclick="heatList['+i+'].tune={};plan()">恢复此卷预设</button></details>'
+ }
+ box.innerHTML=sharedPanel7()+html+'<div class="note" style="white-space:pre-line" id="heatRisk"></div>'
+}
+function setSupport6(id){auto8=false;manual.enable_support='1';
+ support6=id?{fil:id,noz:2,color:'#E6EBEE',interface:true,name:'支撑界面'}:null
+
+ plan()
+}
+function heatEdit(e){if(ready8!==stamp8())return;
+ let x=heatList[e.dataset.i],k=e.dataset.heat
+ if(e.value===String(e.dataset.shared?common7(k).rec:material6(x).thermal[k].v))delete x.tune[k]
+ else x.tune[k]=e.value
+ assess()
+}
+function heatCheck(errors,risks){
+ let bad=[],warn=[],lines=[],beds6=new Set(),ch=new Set(),board=cat.plateKey
+ for(let [i,x] of heatList.entries()){
+ let a=material6(x);if(!a)continue
+ x=submitted7(x)
+ let s='第 '+(i+1)+' 卷 ',z=k=>+(x.tune[k]??a.thermal[k]?.v)
+ for(let [k,v] of Object.entries(x.tune)){
+ let f=shared7(k)?common7(k):a.thermal[k]
+ if(!f||!/^(0|[1-9]\d*)$/.test(v)||+v<f.min||+v>f.max)bad.push(s+heatNames()[k]+' 需在 '+f?.min+'–'+f?.max+' 内取整数')
+ }
+ if(z('fan_min_speed')>z('fan_max_speed'))bad.push(s+'最低风速高于最高风速。')
+ if(a.thermal.chamber_temperatures)ch.add(z('chamber_temperatures'))
+ if(a.thermal[board])beds6.add(z(board+'_initial_layer')+'/'+z(board))
+ if(!+a.bed)bad.push(s+'缺少适配的板温。')
+ if(x.tune.nozzle_temperature||x.tune.nozzle_temperature_initial_layer)warn.push(s+'升温可能拉丝，降温可能欠挤或层间结合不足。先打印温度塔。')
+ if(Object.keys(x.tune).some(k=>k.includes('fan')&&x.tune[k]!==a.thermal[k]?.v))warn.push(s+'风扇策略有改动。减风可能影响悬垂，加强冷却可能降低层间结合。')
+ if(x.tune.chamber_temperatures||x.tune[board]&&x.tune[board]!==a.thermal[board]?.v||x.tune[board+'_initial_layer']&&x.tune[board+'_initial_layer']!==a.thermal[board+'_initial_layer']?.v)warn.push(s+'热环境已调整，请检查首层附着、软化与翘边。')
+ lines.push(s+x.fil+' '+Object.entries(heatNames()).filter(([k])=>a.thermal[k]).map(([k,l])=>l+' '+a.thermal[k].v+(k in x.tune?'→'+x.tune[k]:'')).join('，'))
+ }
+ if(support6&&material6(parts[0])?.type==='PETG'&&material6(support6)?.type==='PLA')warn.push('PETG 主体在 60°C 可能附着不足。若实际耗材需要更高板温，请取消 PLA 界面并使用同材支撑。');if(ch.size>1)bad.push('各卷腔温目标不同，请统一后再生成。')
+ if(beds6.size>1)bad.push('首层/后续层板温不同（'+[...beds6].join('、')+' °C）。只有一张热床，X2D 预设按较高温度选取，请检查首层与软化风险。')
+ if(support6){
+ if(parts.some(x=>x.noz===2))bad.push('外置料盘已用作界面，请把模型颜色移至主喷嘴。')
+ if(!+options.find(o=>o.k==='enable_support')?.final)bad.push('已选界面料，请开启支撑或取消界面料。')
+ warn.push('界面料只用于接触层，建议先看切片预览。没有支撑区域时副喷嘴可能不出料。')
+ }
+ let b=$('heatRisk');b.className='note '+(bad.length?'bad':warn.length?'warn':'')
+ b.textContent=[...bad,...warn].join('\n')||'风扇百分比是策略设定，实际转速受层时间与悬垂影响。'
+ errors.push(...bad);risks.push(...warn)
+ heatNote=$('route8').textContent+'\n'+(support6?'板温与冷却需求不同，异料只打印接触面。PEI 上 60°C 是试印折中值，请确认首层附着。\n':'')+lines.join('\n')+(support6?'\n副喷嘴支撑界面，擦料塔起点 X60 Y190，顶底 Z 0，顶部间距 0，顶部 3 层。':'')
+}
+let undo6=null,paintFile=null,paintPalette=[]
+const copy6=x=>({...x,tune:{...x.tune}})
+function distance6(c){
+ let [r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255).map(a=>a>.04045?((a+.055)/1.055)**2.4:a/12.92)
+ let l=Math.cbrt(.41222147*r+.53633254*g+.05144599*b),m=Math.cbrt(.2119035*r+.68069955*g+.10739696*b),s=Math.cbrt(.08830246*r+.28171884*g+.6299787*b)
+ return [.210454*l+.793618*m-.004072*s,1.977998*l-2.428592*m+.450594*s,.025904*l+.782772*m-.808676*s]
+}
+function swatch(c){return '<span class="chip6" style="background:'+esc(c)+'"></span>'+esc(c)}
+function capacity6(){return single9()?Math.max(1,4*+v('ams')):4*+v('ams')+(support6?0:1)}
+function colorPanel(){
+ $('colors6').hidden=!parts.length
+ if(!parts.length){undo6=null;colorLog='';return}
+ $('undo6').hidden=!undo6
+ $('cap6').textContent='当前 '+parts.length+' 组，可用 '+capacity6()+' 卷'
+ $('target6').max=capacity6()
+ $('target6').value=Math.min(capacity6(),parts.length)
+ $('locks6').innerHTML=parts.map((x,i)=>'<label><input type="checkbox" data-lock="'+i+'" '+(x.lock?'checked':'')+' onchange="parts['+i+'].lock=this.checked;preview6()">'+(i+1)+' '+swatch(x.color)+'</label>').join('')
+ $('map6').textContent=colorLog
+ $('commit6').disabled=true
+}
+function reduce6(){
+ let n=+v('target6')
+ if(!Number.isInteger(n)||n<1||n>capacity6())throw Error('目标卷数应为 1 至 '+capacity6())
+ if(parts.length>1&&new Set(parts.map(x=>material6(x)?.type)).size>1)throw Error('不合并不同材料类别，请先核对每一卷。')
+ let colors=parts.map(x=>distance6(x.color))
+ let dist=(i,j)=>Math.hypot(...colors[i].map((v,k)=>v-colors[j][k]))
+ let groups=parts.map((x,i)=>({i,ids:[i],weight:x.full?x.full.reduce((a,y)=>a+y.area,0):x.t.length/9,lock:x.lock}))
+ if(groups.filter(x=>x.lock).length>n)throw Error('锁定的组数多于目标卷数。')
+ while(groups.length>1){
+  let best=Infinity,a,b
+  for(let [i,x] of groups.entries())for(let j=i+1;j<groups.length;j++){
+   let y=groups[j];if(x.lock&&y.lock)continue
+   let d=dist(x.i,y.i)
+   if(d<best){best=d;a=i;b=j}
+  }
+  if(groups.length<=n&&best>0)break
+  if(a==null)break
+  let x=groups[a],y=groups[b]
+  if(y.lock||(!x.lock&&y.weight>x.weight)) [x,y]=[y,x]
+  groups[a]={...x,ids:[...x.ids,...y.ids],weight:x.weight+y.weight}
+  groups.splice(b,1)
+ }
+ let right=-1
+ if(v('machine')==='X2D'&&!support6){
+ right=groups.findIndex(g=>g.ids.some(i=>parts[i].noz===2))
+ if(right===-1&&groups.length>+v('ams')*4)right=groups.reduce((a,g,j)=>g.weight>groups[a].weight?j:a,0)
+ }
+ for(let [j,g] of groups.entries()){
+ let a=g.ids.map(i=>parts[i]);g.noz=j===right?2:1
+ if(new Set(a.map(x=>!!x.full)).size>1)throw Error('不能合并缓存 3MF 和其他网格，请先统一文件格式。')
+ }
+ return groups
+}
+function preview6(){
+ try{
+ let groups=reduce6()
+ $('map6').innerHTML=groups.map((g,i)=>'<p>'+g.ids.map(j=>(j+1)+' '+swatch(parts[j].color)).join(' + ')+' → '+swatch(parts[g.i].color)+' · '+(g.noz===2?'副喷嘴外置':+v('ams')?'主喷嘴 AMS':'单色进料')+' · '+esc(parts[g.i].fil.split(' @')[0])+'</p>').join('')+'<p>合并沿用目标色的耗材、价格和温度设置。确认后再生成工程，槽位仍需在 Studio 核对。</p>'
+ $('commit6').disabled=false
+ }catch(e){$('map6').textContent=e.message;$('commit6').disabled=true}
+}
+function commit6(){
+ try{
+ let groups=reduce6(),old=parts
+ if(!undo6)undo6=old.map(copy6)
+ let next=groups.map(g=>{
+ let x=copy6(old[g.i]),all=g.ids.map(i=>old[i])
+ x.noz=g.noz
+ if(all.length>1){
+ x.name='合并组 '+g.ids.map(i=>i+1).join(' + ')
+ x.t=new Float32Array(all.reduce((s,a)=>s+a.t.length,0));let p=0
+ for(let a of all){x.t.set(a.t,p);p+=a.t.length}
+ if(x.full)x.full=all.flatMap(a=>a.full)
+ }
+ return x
+ })
+ colorLog='配色 '+parts.length+' → '+next.length+' 组\n'+$('map6').innerText
+ parts=next;render()
+ }catch(e){error(e)}
+}
+function revert6(){if(!undo6)return;parts=undo6;undo6=null;colorLog='';render()}
+async function readPaint6(el){
+ let file=el.files[0];if(!file)return
+ paintFile=null;$('paintRows').textContent='';$('paintSave').disabled=true
+ busy('读取原工程调色板…',async()=>{
+ let q=await fetch('audit',{method:'POST',headers:{'X-FormPrint':'1'},body:file});if(!q.ok)throw Error(await q.text())
+ let a=await q.json(),c=a.filament_colour
+ if(!Array.isArray(c)||!c.length||c.length>64||!c.every(x=>/^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(x)))throw Error('没有可编辑的拓竹耗材调色板。')
+ paintFile=file;paintPalette=c
+ $('paintRows').innerHTML=c.map((s,i)=>'<label class="line">'+(i+1)+'　'+swatch(s.slice(0,7))+' → <input type="color" value="'+s.slice(0,7)+'"></label>').join('')
+ $('paintSave').disabled=false
+ })
+}
+function savePaint6(){
+ if(!paintFile)return
+ busy('保留原工程并替换色卡…',async()=>{
+ let colors=[...$('paintRows').querySelectorAll('input')].map((e,i)=>e.value.slice(1)+paintPalette[i].slice(7))
+ let q=await fetch('recolor',{method:'POST',headers:{'X-FormPrint':'1','X-Palette':colors.join(',')},body:paintFile})
+ if(!q.ok)throw Error(await q.text())
+ let a=document.createElement('a');a.href=URL.createObjectURL(await q.blob());a.download='FormPrint-colors.3mf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ })
+}
+
+let valid=false
+function switchAI(){
+ const on=$('optAI').checked
+ document.querySelectorAll('.ai-tool').forEach(x=>x.hidden=!on)
+ $('localStatus').textContent=on?'●　AI 可选 · 手动调用':'●　无 AI 模式'
+ if(!on){$('access6').value='';$('key').value='';$('visionkey').value=''}
+}
+function supply(){
+ if(single9())return v('machine')+' · '+$('ams').selectedOptions[0].text+'　已分配 '+parts.length+' / '+capacity6()
+ let n=parts.filter(x=>x.noz===2).length
+ return 'X2D · 无切换器　主喷嘴接 AMS 2 Pro（'+(parts.length-n)+' / '+(4*+v('ams'))+'）　副喷嘴接外置料盘（'+(n+(support6?1:0))+' / 1）'
+}
+function retained(){
+ const a=['温度和冷却以材料面板和整盘共用设置为准。最大体积流量沿用耗材预设，品牌和色号不能替代校准。']
+ if(parts.length>1){
+ let shared=parts.filter(x=>x.noz===1)
+ if(shared.length>1)a.push('主喷嘴负责 '+shared.length+' 个分色部件。换色时可能需要冲刷，冲刷量由 Studio 根据颜色和配置计算。')
+ else a.push('两种颜色分别使用独立喷嘴，不安排 AMS 在同一喷嘴内切换这两卷料。仍应复核擦料和料塔。')
+ }
+ a.push('不改 XY 尺寸补偿。孔径和装配间隙需用实物试配。')
+ return a
+}
+function plan(){scope9();
+ stop8()
+ const present=!!parts.length
+ if(ready8!==stamp8())ready8=''
+ $('rec8').textContent=ready8?'重新计算建议（保留手调）':'按机型、打印板和耗材推荐参数'
+ let target=present?'mount8':'home8'
+ if($('setup8').parentElement!==$(target))$(target).append($('setup8'))
+ $('panel8').hidden=!present||!cat
+ autoSupport8();heatPanel();colorPanel();
+ $('feed').textContent=supply()
+ $('kept').hidden=true
+ $('result').hidden=true;$('msg').hidden=true;options=[];valid=false
+ $('modes').innerHTML=modes.map((s,i)=>`<button class="${i===mode?'on':''}" onclick="mode=${i};plan()">${s}</button>`).join('')
+ $('make').disabled=$('only').disabled=true;$('count').textContent=''
+ $('baseline').textContent=cat?'基准　'+cat.profile.name:''
+ let box=$('advice');box.className='note'
+ if(!parts.length||!cat){$('risk').hidden=true;$('restore').disabled=$('all').disabled=true;box.textContent=!parts.length?'先导入模型，或载入样件体验参数对比。':'等待匹配本机预设。';$('diff').innerHTML='<div class="nothing">调整项将显示在这里</div>';return}
+ if(ready8!==stamp8()||!v('bed')){baseValid=false;$('risk').hidden=true;$('restore').disabled=$('all').disabled=true;box.textContent='模型已载入。核对机型、喷嘴、打印板与材料，点击「按机型、打印板和耗材推荐参数」。';$('diff').innerHTML='';$('heat').hidden=true;return}
+ $('restore').disabled=$('all').disabled=false;let p=cat.profile,noz=+v('nozzle'),a=single9(),right=parts.filter(x=>x.noz===2).length,lim=a?cat.limit:right?[235.5,256,256]:cat.limit
+ let [w,d,h]=stats.dim,issues=[],tips=[],mat=parts.map(x=>cat.materials.find(y=>y.id===x.fil))
+ if(!cat.studio)issues.push('生成工程还需要连接 Bambu Studio。可在上方重新检测。')
+ if(!v('bed'))issues.push('请先选择实际打印板。')
+ else if(mat.some(x=>!x||!+x.bed))issues.push('该打印板或耗材缺少匹配温度，请重新选择。')
+ if(a&&(parts.length>capacity6()||right))issues.push('当前供料最多支持 '+capacity6()+' 组主喷嘴耗材。请减色或分盘。')
+ if(!a&&right>1)issues.push('未装切换器，副喷嘴只接一卷外置料。请把其余分色部件改回主喷嘴。')
+ if(!a&&parts.length-right>4*(+v('ams')))issues.push('主喷嘴分色件超过 AMS 可用槽位。可将一色放到副喷嘴外置料盘，或减少颜色。')
+ if(new Set(mat.map(x=>x?.type)).size>1)issues.push('模型主体须同材料类别，异材支撑请用左侧副喷嘴界面料选项。')
+ if(Math.min(w,d,h)<.001||stats.dim.some((x,i)=>x>lim[i]+.001))issues.push('按当前方向超出范围或厚度无效，可用空间 '+lim.join(' × ')+' mm。')
+ if(parts.filter(p=>!p.full).reduce((n,p)=>n+p.t.length/9,0)>2200000)issues.push('非 3MF 网格合计超过 220 万面，请先另存为 3MF。')
+ if(support6&&(w>235.5||h>256))issues.push("启用副喷嘴后请在 235.5 × 256 × 256 mm 内摆放并预留擦料塔空间。")
+ if(right)tips.push('副喷嘴使用外置料，请核实右侧料路与材料兼容性。')
+ if(parts.length-right>1){
+ let lum=parts.filter(x=>x.noz===1).map(x=>[1,3,5].reduce((s,k,j)=>s+[.21,.72,.07][j]*parseInt(x.color.slice(k,k+2),16),0))
+ tips.push((Math.max(...lum)-Math.min(...lum)>120?'深浅反差大，复核深转浅的冲刷量。':'请检查换色次数和冲刷量。')+'分色件须已对齐，发送前确认 AMS 槽位。')
+ }
+ if(mat.some(x=>/TPU|PVA|CF|GF|Support|Aero/i.test(x?.id)))tips.push('特殊线材请按厂商要求检查 AMS、喷嘴材质及进料路径。')
+
+ const L=+p.layer_height, thin=(mode===1||mode===4)
+ const newL=thin?Math.min(L,Math.max(+cat.min||noz*.2,fmt(noz*(mode===1?.3:.4)))):L
+ const tall=h>2*Math.min(w,d),slender=h>2.6*Math.min(w,d),silk=mat.some(x=>/silk/i.test(x?.id))
+ const add=(k,val,source,why,def=true)=>{
+   const old=p[k]??(k==='brim_type'?'auto_brim':undefined)
+   if(old!=null&&String(val)!==String(old))options.push({k,v:val,source,why,old,def})
+ }
+ if(newL<L){
+ const fraction=mode===1?30:40
+ add('layer_height',String(newL),'模式规则',modes[mode]+'模式按喷嘴直径 '+noz+' mm 的 '+fraction+'% 选层高，并限制在预设范围。'+(mode===1?'斜面台阶会更细，但层数增多，打印可能变慢。':'有助于细分 Z 向尺寸，不能保证横向孔径精度。'))
+ for(let k of ['top_shell_layers','bottom_shell_layers']){
+  let count=+p[k],n=Math.ceil(count*L/newL-1e-6)
+  add(k,String(n),'厚度换算','原名义厚度 '+count+' × '+L+' = '+fmt(count*L)+' mm。改为 '+newL+' mm 后向上取整到 '+n+' 层，约 '+fmt(n*newL)+' mm，避免壳层随层高变薄。')
+ }
+ }
+ const shape='高度 '+fmt(h)+' mm，底面短边 '+fmt(Math.min(w,d))+' mm'
+ if(mode===2||mode===4||mode===1||tall)add('wall_loops',String(Math.max(+p.wall_loops,mode===2?4:3)),mode===2?'强度优先':tall?'模型比例':'模式规则',mode===2?'以 4 道墙作为试印起点，增加外壳截面，也会多用料。实际承载还取决于受力方向和层间结合。':tall?shape+'，高度超过短边两倍。增加一道外墙有助于提升刚度，但也会增加用料。':mode===4?'装配件增加墙层，给孔壁和边缘更多实体材料。窄壁未必能容纳全部墙线。':'外观优先，增加外壳厚度，减少内部填充纹路透到表面的可能，代价是增加用料。')
+ if(mode===1||mode===4)add('wall_generator','arachne','模式规则','选了'+modes[mode]+'模式。允许线宽随轮廓变化，有利于保留细边。请检查线宽预览，尤其是配合间隙。')
+ let cap=[150,80,130,0,100][mode]
+ const family8=mat[0]?.type,limit8=({PLA:150,PETG:95,PC:70,ABS:100,ASA:90,TPU:35})[family8]
+ if(limit8)cap=Math.min(cap||limit8,limit8)
+ if(tall)cap=Math.min(cap||100,80)
+ if(silk)cap=Math.min(cap||80,60)
+ let flowMin=Math.min(...mat.map(x=>+x?.flow||Infinity)),line=+p.outer_wall_line_width||noz
+ let flowLimit=Math.floor(flowMin*.85/(newL*line)),byFlow=flowLimit>0&&Number.isFinite(flowLimit)&&flowLimit<(cap||Math.max(...p.outer_wall_speed))
+ if(byFlow)cap=flowLimit
+ if(cap&&Array.isArray(p.outer_wall_speed))add('outer_wall_speed',p.outer_wall_speed.map(s=>String(Math.min(+s,cap))),byFlow?'体积流量':limit8&&cap===limit8?'材料规则':silk?'耗材规则':tall?'模型比例':'模式规则',(limit8?family8+' 外墙试印上限 '+limit8+' mm/s，'+({PLA:'平衡外观与速度',PETG:'减小外壁拖料和粘嘴风险',PC:'为层间熔合留余量',ABS:'减轻边缘应力',ASA:'降低边角翘起风险',TPU:'减少柔性线材供料波动'})[family8]+'。与模式、形状和流量限制取较低值。':'')+(byFlow?'取主体最低首组流量 '+flowMin+' mm³/s 的 85%，除以层高 '+newL+' 与外墙线宽 '+line+' mm 估算，留出余量。':silk?'选用丝绸类线材，尝试减少光泽不均。':tall?shape+'，尝试减小高处晃动。':modes[mode]+'模式希望减少外壁振纹。')+'取 '+cap+' mm/s 为上限，只降低超出值的速度组。实际用时受流量与加速度限制。')
+ if(mode===2||mode===3)add('sparse_infill_density',mode===2?'25%':'10%','模式规则',mode===2?'用 25% 作为更密的内部支撑起点，可能增重。切片无法推算实际承重。':'以 10% 试减内部用料。大面积顶面可能下垂，请看试切结果是否真的省料。')
+ if(mode===0||mode===2)add('sparse_infill_pattern','gyroid','模式规则','原图案为'+show('sparse_infill_pattern',p.sparse_infill_pattern)+'。螺旋体可减少同层路径交叉，曲线路径可能增加耗时。')
+ const small=stats.bottom<Math.max(15,w*d*.08)
+ if(!small&&!slender&&mat.some(x=>['PC','ABS','ASA'].includes(x?.type)))add('brim_type','outer_only','耗材规则','此类耗材收缩时有翘边风险。外侧裙边增加附着，需要去边。')
+ if(small||slender)add('brim_type','outer_only','几何估算',(small?'估计接地面积 '+fmt(stats.bottom)+' mm²，低于本次参考值 '+fmt(Math.max(15,w*d*.08))+' mm²。':shape+'，高宽比超过 2.6。')+'外侧裙边有助于附着，打印后需要去边。')
+ const trigger=Math.max(8,stats.area*.01)
+ if(stats.over>trigger)tips.push('约 '+fmt(stats.over)+' mm² 朝下区域，可能含桥接或部件接触面。请结合最终支撑设置查看预览。')
+ if(support6)add('enable_support','1','双料设置','已选择副喷嘴界面料。软件开启支撑并使用主料打支撑主体，界面料仅打接触层。')
+ else add('enable_support','1','手动确认' ,'估算朝下区域 '+fmt(stats.over)+' mm²。'+(stats.over>trigger?'有悬空风险，确认桥接无法满足后再开，避免支撑堵孔。':'未超过提示阈值。开启会增加用料，默认保持关闭。'),false)
+ if(mode===4)tips.push('孔径和配合公差建议先用小样试装。')
+ if(+cat.min>newL||newL>+cat.max)issues.push('层高超过预设范围。')
+ valid=!issues.length;box.className='note '+(valid?(tips.length?'warn':''):'bad')
+ box.textContent=[...issues,...tips].join('\n')||'尺寸初检通过。温度和风扇见材料与环境。'
+ $('make').disabled=$('only').disabled=!valid
+ $('kept').hidden=false;$('keepText').innerHTML=retained().map(x=>'<p>'+esc(x)+'</p>').join('')
+ for(let k in tr){
+  let old=p[k]??(k==='brim_type'?'auto_brim':undefined)
+  if(old!=null&&!options.some(o=>o.k===k))options.push({k,old,v:old,source:'沿用默认',why:'当前模式没有改动此项。',def:true})
+ }
+ baseValid=!issues.length
+ $('risk').hidden=false
+ $('diff').innerHTML='<p>点击默认值或推荐值即可采用。右栏可直接修改，切换模式保留手调值。换机型、喷嘴或清空模型会重置。</p><table><thead><tr><th>工艺参数</th><th>默认</th><th>推荐</th><th>最终写入</th></tr></thead><tbody>'+options.map(rowHTML).join('')+'</tbody></table>'
+ assess()
+}
+let manual={},baseValid=false
+const lists={wall_generator:['classic','arachne'],enable_support:['0','1'],support_type:['tree(auto)','normal(auto)'],seam_position:['aligned','back','nearest','random'],brim_type:['auto_brim','outer_only','no_brim'],sparse_infill_pattern:['grid','gyroid','rectilinear','cubic','honeycomb']}
+Object.assign(names,{nearest:'最近',random:'随机','normal(auto)':'普通自动',no_brim:'关闭',rectilinear:'直线',cubic:'立方体',honeycomb:'蜂窝'})
+const rec=o=>o.def?o.v:o.old
+const raw=o=>manual[o.k]??rec(o)
+const clean=x=>String(x).replace(/%$/,'')
+function groupName(i){
+ let p=cat.profile, t=p.print_extruder_variant?.[i]||''
+ return (p.print_extruder_id?.[i]==2?'副':'主')+' · '+t.replace(/^(Direct Drive|Bowden) /,'').replace('Standard','标准').replace('High Flow','高流量')
+}
+function rowHTML(o){
+ let k=o.k,vec=Array.isArray(o.old),vals=vec?raw(o):[raw(o)]
+ return vals.map((val,i)=>{
+ let attr=' data-key="'+k+'" aria-label="'+tr[k]+(vec?' '+esc(groupName(i)):'')+'" oninput="editParam(this)"'
+ let field=lists[k]?'<select'+attr+'>'+[...new Set([...lists[k],o.old])].map(a=>'<option value="'+esc(a)+'" '+(a==val?'selected':'')+'>'+esc(show(k,a))+'</option>').join('')+'</select>':'<input maxlength="10" inputmode="decimal" value="'+esc(clean(val))+'"'+attr+'>'
+ let btn=(x,j)=>'<td><button class="pick" onclick="pickParam(&quot;'+k+'&quot;,'+i+','+j+')">'+esc(show(k,vec?x[i]:x))+'</button></td>'
+ return '<tr><td>'+(vec?(!i?tr[k]+'<br>':'')+'<small>'+esc(groupName(i))+'</small>':tr[k]+(k==='sparse_infill_density'?' %':''))+'</td>'+btn(o.old,0)+btn(rec(o),1)+'<td>'+field+'</td></tr>'
+ }).join('')+'<tr><td colspan="4" class="reason"><span class="basis">'+o.source+'</span>'+esc(o.why)+'<div id="hint_'+k+'"></div></td></tr>'
+}
+const fields=k=>[...document.querySelectorAll('[data-key="'+k+'"]')]
+function pickParam(k,i,j){
+ let o=options.find(o=>o.k===k),x=j?rec(o):o.old,e=fields(k)[i]
+ e.value=clean(Array.isArray(x)?x[i]:x)
+ editParam(e)
+}
+function editParam(e){
+ let k=e.dataset.key,o=options.find(o=>o.k===k),xs=fields(k).map(z=>z.value.trim())
+ manual[k]=Array.isArray(o.old)?xs:xs[0]
+ if(k==="enable_support")return enable8(xs[0]==="1")
+ if(JSON.stringify(manual[k])===JSON.stringify(Array.isArray(o.old)?rec(o):clean(rec(o))))delete manual[k]
+ assess()
+}
+function resetParams(defaults){if(defaults){support6=null;auto8=true}
+ manual={}
+ if(!defaults&&support6)manual.enable_support='1'
+ if(defaults)for(let o of options)manual[o.k]=o.old
+ plan()
+}
+const selected=()=>options.filter(o=>String(o.final)!==String(o.old)).map(o=>({k:o.k,v:o.final}))
+function assess(){
+ let p=cat.profile,errors=[],risks=[],F={},over=stats.over>Math.max(8,stats.area*.01)
+ let ranges={layer_height:[+cat.min,+cat.max,3],wall_loops:[1,30,0],outer_wall_speed:[1,500,0],top_shell_layers:[0,100,0],bottom_shell_layers:[0,100,0],brim_width:[0,50,2],sparse_infill_density:[0,100,0]}
+ for(let o of options){
+  let k=o.k,x=raw(o),vec=Array.isArray(x),bad=false
+  if(ranges[k]){
+   let [lo,hi,d]=ranges[k]
+   let ns=(vec?x:[x]).map(s=>{
+    let a=k==="sparse_infill_density"?clean(s):String(s)
+    if(!/^(?:\d+|\d*\.\d+)$/.test(a)||(a.split('.')[1]||'').length>d||+a<lo||+a>hi)bad=true
+    return String(+a)
+   })
+   if(bad)errors.push(tr[k]+' 请输入 '+lo+' 至 '+hi+(d?'，最多 '+d+' 位小数':' 的整数'))
+   x=vec?ns:ns[0]+(k==='sparse_infill_density'?'%':'')
+  }
+  F[k]=o.final=x
+  fields(k).forEach((e,i)=>{
+   e.setAttribute('aria-invalid',String(bad))
+   e.classList.toggle('custom',manual[k]!=null&&String(vec?x[i]:x)!==String(vec?rec(o)[i]:rec(o)))
+  })
+  let hint=$('hint_'+k)
+  hint.textContent=bad?errors.at(-1):manual[k]!=null?(String(x)===String(o.old)?'已指定默认值':'已手调 · '+show(k,x)):''
+  hint.style.color=bad?'#ae3725':'#007660'
+ }
+ if(F.sparse_infill_density==='100%'&&F.sparse_infill_pattern!=='rectilinear')errors.push('100% 填充请将图案改为直线，避免切片器自动替换。')
+ if(!errors.length){
+ let h=+F.layer_height,fill=parseFloat(F.sparse_infill_density),[w,d,z]=stats.dim
+ let add=(k,t)=>{risks.push(tr[k]+' · '+t);let el=$('hint_'+k);if(el){el.textContent+=(el.textContent?' ｜ ':'')+t;el.style.color='#955100'}}
+ if(h>+p.layer_height)add('layer_height','比默认层高更大，曲面台阶更明显。')
+ if(h<+p.layer_height)add('layer_height','层数约增加 '+Math.round((+p.layer_height/h-1)*100)+'%，请试切确认耗时。')
+ for(let [a,label] of [['top','顶'],['bottom','底']]){
+  let k=a+'_shell_layers',t=+F[k]*h,u=+p[k]*+p.layer_height
+  if(!+F[k])add(k,label+'面可能敞开，请确认需要开口。')
+  else if(t<u-1e-6)add(k,'名义厚度从 '+fmt(u)+' 降到 '+fmt(t)+' mm，可能透纹。保持原厚度可设 '+Math.ceil(u/h-1e-6)+' 层。实际厚度还受最小壳厚影响。')
+  else if(t>u*1.5)add(k,'名义厚度增至 '+fmt(t)+' mm，会增加实心区域和用料。')
+ }
+ if(+F.wall_loops<2||mode===2&&+F.wall_loops<4)add('wall_loops','薄壁或受力位置可能开裂，先试印受力部位。')
+ if(+F.wall_loops>=5)add('wall_loops','窄部位可能排不下全部墙线，用料也可能增加。')
+ if(fill<10&&+F.top_shell_layers)add('sparse_infill_density','顶部内部支撑少，大面积封顶容易下垂。')
+ if(fill>=50)add('sparse_infill_density','密实填充会增加耗材、耗时与热积累。')
+ if(F.enable_support==='0'&&over)add('enable_support','约 '+fmt(stats.over)+' mm² 朝下区域，检查桥接与悬空。')
+ if(F.enable_support==='1')add('enable_support','检查接触面留痕、孔内支撑及拆除空间。')
+ if(F.brim_type==='no_brim'||+F.brim_width===0){
+  if(z>2*Math.min(w,d)||stats.bottom<Math.max(15,w*d*.08))add('brim_type','模型高瘦或接地小，裙边不足可能脱板。')
+ }else if(+F.brim_width>10)add('brim_width','宽裙边可能超出打印板或接触邻件。')
+ let speeds=F.outer_wall_speed||[],fast=speeds.map((s,i)=>+s>+p.outer_wall_speed[i]?groupName(i):'').filter(Boolean)
+ for(let [i,x] of parts.entries()){
+ let f=+material6(x)?.flow,idx=p.print_extruder_id?.findIndex(n=>+n===x.noz)??0
+ if(idx>=0&&f>0&&+speeds[idx]*h*(+p.outer_wall_line_width||+v('nozzle'))>f)add('outer_wall_speed','第 '+(i+1)+' 卷估算外墙流量超过首组上限，切片器可能限速，请检查流量预览。')
+ }
+ if(fast.length)add('outer_wall_speed',fast.join('、')+' 超过默认速度，可能出现振纹或供料不足，请核对流量。')
+ else if(speeds.some((s,i)=>+s>+rec(options.find(o=>o.k==='outer_wall_speed'))[i]))add('outer_wall_speed','高于推荐速度，外观或光泽一致性可能下降。')
+ if(F.seam_position==='random')add('seam_position','接缝分散，光滑表面可能出现零散凸点。')
+ }
+ heatCheck(errors,risks);valid=baseValid&&!errors.length;schedule8()
+ $('make').disabled=$('only').disabled=!valid
+ $('risk').className='note '+(errors.length?'bad':risks.length?'warn':'')
+ $('risk').textContent=errors.length?'请修正后再生成\n'+errors.join('\n'):'本地风险复核 · '+(risks.length?risks.length+' 条提醒，保留最终值\n'+risks.join('\n'):'未触发已知规则，仍需检查切片预览。')
+ $('count').textContent=errors.length?'请检查输入':'工艺改动 '+selected().length+' 项'
+ $('result').hidden=true
+}
+function report(){
+ return [v('machine')+' / '+v('nozzle')+' mm / '+v('bed')+' / '+modes[mode],cat.profile.name,'预设来源  本地 BBL '+cat.version,'供料  '+supply(), $('stats').textContent,...parts.map((x,i)=>`部件 ${i+1} · ${x.brand||''} ${x.fil} ${x.color} 喷嘴 ${x.noz}`),$('advice').textContent,'','沿用预设',...retained(),heatNote,colorLog,'','参数明细',...options.map(o=>tr[o.k]+'   默认 '+show(o.k,o.old)+'   推荐 '+show(o.k,rec(o))+'   最终 '+show(o.k,o.final)+(manual[o.k]!=null?'（手调）':'')+'   推荐依据 '+o.why),$('risk').textContent].join('\n')
+}
+function review(){if(!cat||!parts.length||ready8!==stamp8()||document.querySelector('[aria-invalid=true]'))return error('请先导入模型并检查输入。');;if(!cat||!parts.length)return error('先导入模型并连接 Bambu Studio');$('prompt').value='用途和要求（请补充）：\n'+report();$('answer').hidden=true;$('ai').showModal()}
+function ask(){if(!(v('key').trim()||v('access6').trim()))return error('请填写 DeepSeek API Key。');busy('等待 DeepSeek 复核…',async()=>{$('answer').textContent=await api('review',{prompt:v('prompt'),model:v('model'),key:v('key').trim()||v('access6').trim()});$('answer').hidden=false})}
+function cost(a){return a.filaments?.reduce((n,f)=>n+f.total_used_g*(+parts[f.id-1]?.price||0)/1000,0)||0}
+function openLast(open){api('open',{studio:v('studio'),id:last.id,open}).catch(error)}
+function auditProject(el){
+ let file=el.files[0]
+ if(!file)return
+ el.value=''
+ let box=$('auditInfo')
+ box.textContent=''
+ busy('正在核对另存工程的全局工艺…',async()=>{
+ let q=await fetch('audit',{method:'POST',headers:{'X-FormPrint':'1'},body:file})
+ if(!q.ok)throw Error(await q.text())
+ let a=await q.json(),diff=[]
+ for(let [k,x] of Object.entries(last.readback)){
+  if(JSON.stringify(x)!==JSON.stringify(a[k]))diff.push((tr[k]||k)+'　指定 '+show(k,x)+'　另存 '+(a[k]==null?'缺少该项':show(k,a[k])))
+ }
+ for(let [i,t] of last.thermal.entries())for(let [k,val] of Object.entries(t)){
+ let list=a[k],n=list?.length/last.thermal.length
+ if(!Array.isArray(list)||!Number.isInteger(n)||!n||list.slice(i*n,(i+1)*n).some(v=>String(v)!==val))diff.push('第 '+(i+1)+' 卷 '+heatNames()[k]+' 应为 '+val+'，实际 '+(Array.isArray(list)?list.slice(i*n,(i+1)*n).join('/'):'缺失'))
+ }
+ box.className='note '+(diff.length?'bad':'')
+ box.textContent=file.name+' · '+a.print_settings_id+'\n'+(diff.length?'发现 '+diff.length+' 项全局工艺或耗材差异，请核对后再打印。\n'+diff.join('\n'):Object.keys(last.readback).length+' 项全局工艺一致。另已检查手调耗材字段，未核对对象覆盖或料槽。')
+ })
+}
+function produce(open){
+ if(!valid||ready8!==stamp8())return
+ let compare=$('compare').checked
+ let breakdown=compare&&$('breakdown').checked
+ busy(breakdown?'正在逐项试切，请稍候…':compare?'正在试切两种方案并校验工程…':'正在生成并校验工程…',async()=>{
+ let r=await api('slice',{...cfg(),parts:heatList.map(submitted7).map(({t,full,...x})=>x.interface?x:full?{...x,refs:full.map(y=>y.id)}:{...x,data:b64(binary(t))}),compare,breakdown,changes:Object.fromEntries(selected().map(o=>[o.k,o.v])),report:report()})
+ last=r
+ let html=`<div class="line bar"><h2>工程已生成 · 已核对 ${selected().length} 项改动</h2><small>Bambu Studio ${esc(r.version||'本地版本')}</small></div>`
+ html+='<div class="note">Studio 已重新加载工程并核对工艺。请在「全局」核对工艺名 <b>'+esc(r.preset)+'</b>。用「文件 → 打开项目」打开 Print.3mf，若有提示请选择打开为工程，避免仅导入几何。</div>'
+ html+='<table><thead><tr><th>调整项</th><th>原厂默认</th><th>最终指定</th><th>Studio 重载</th></tr></thead><tbody>'+options.filter(o=>String(o.final)!==String(o.old)).map(o=>'<tr><td>'+tr[o.k]+'</td>'+[o.old,o.final,r.readback[o.k]].map(x=>'<td>'+esc(show(o.k,x))+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+ if(selected().length)html+='<p>若 Studio 界面仍显示默认值，请从同一文件夹导入配置 FormPrint-process.json，选择上述工艺。备用 JSON 仅含工艺，不含耗材调整和喷嘴分配。</p>'
+ else html+='<p>当前最终值与默认一致，工程沿用原厂工艺。</p>'
+ html+='<details open><summary>核对另存工程</summary><p>若怀疑参数未生效，请在 Studio 另存为新的 3MF，再选取该文件。仅在本机核对全局工艺，不改变当前模型。</p><input type="file" id="auditFile" accept=".3mf" onchange="auditProject(this)"><div style="white-space:pre-line" id="auditInfo"></div></details>'
+ if(r.bedVerified)html+='<div class="note">已核对实际试切指令 · 热床 '+r.bedVerified.join(' / ')+' °C</div>'
+ let changes6=r.thermal.flatMap((obj,i)=>Object.entries(obj).map(([k,value])=>'第 '+(i+1)+' 卷 '+esc(heatNames()[k])+'　'+esc(value)))
+ if(changes6.length)html+='<div class="note">耗材改动已重载核对<br>'+changes6.join('<br>')+'</div>'
+ if(support6)html+='<div class="note">界面料已试切 · 第 '+heatList.length+' 卷预计用量 '+fmt(r.tuned.filaments.find(x=>+x.id===heatList.length)?.total_used_g||0)+' g。请检查擦料塔与接触层预览。</div>'
+ if(compare){let rows=[['预计用时（分钟）',a=>a.time/60],['用料（克）',a=>a.grams],['换料次数',a=>a.changes]]
+ if(!support6&&parts.every(x=>+x.price>0))rows.push(['耗材费用（元）',cost])
+ html+='<table><thead><tr><th>切片估算</th><th>默认</th><th>已选方案</th><th>变化</th></tr></thead><tbody>'+rows.map(([name,f])=>{let a=f(r.base),b=f(r.tuned);if(a==null||b==null)return '';return `<tr><td>${name}</td><td>${fmt(a)}</td><td><b>${fmt(b)}</b></td><td>${b>a?'+':''}${fmt(b-a)}</td></tr>`}).join('')+'</tbody></table>'
+ if(r.effects?.length){
+ const sign=(n,d)=>(n>0?'+':'')+n.toFixed(d)
+ html+='<h3 class="resultsNote">单独应用一项，与默认工艺相比</h3><table id="effects"><thead><tr><th>调整内容</th><th>时间变化</th><th>用料变化</th></tr></thead><tbody>'+r.effects.map(x=>x.error?'<tr><td>'+esc(x.item)+'</td><td colspan="2">未取得有效数据</td></tr>':'<tr><td>'+esc(x.item)+' '+esc(x.warning)+'</td><td>'+sign(x.seconds,1)+' 秒</td><td>'+sign(x.grams,3)+' 克</td></tr>').join('')+'</tbody></table><p>各项会互相影响，差值不能直接相加。微小变化可能来自估算波动。外观、强度和公差需试印验证。</p>'
+ }
+ for(let w of new Set([r.base.warning,r.tuned.warning]))if(w)html+='<div class="note warn">'+esc(w)+'</div>'
+ }
+ html+=`<div class="note">请以「打开为工程」加载，检查朝向、支撑、耗材和料槽后再切片。未发送打印任务。</div><p id="where">${esc(r.path)}</p><div class="btns" style="margin-top:12px"><button onclick="openLast(true)" class="primary">打开工程</button><button onclick="openLast(false)">打开所在文件夹</button></div>`
+ $('result').innerHTML=html;$('result').hidden=false;$('result').scrollIntoView({behavior:'smooth'})
+ if(open)await api('open',{studio:v('studio'),id:r.id,open:true})
+ })
+}
+async function save(silent=false){
+ remember();pref={...cfg(),ams:autoAMS,feed9,mem,mode};await api('save',{report:JSON.stringify(pref)});if(!silent)msg('已保存本机配置与各部件的耗材选择。不保存密钥、图片或模型。')
+}
+async function apply(){try{await save(true);$('settings').close();await refresh()}catch(e){error(e)}}
+async function quit(){await api('quit');document.body.innerHTML='<main><h1>已退出层序</h1><p>可以关闭页面了。</p></main>'}
+for(let id of ['machine','nozzle','bed'])$(id).onchange=()=>refresh(id!=='bed')
+$('ams').onchange=()=>{if(single9())feed9[v('machine')]=+v('ams');else autoAMS=+v('ams');refresh7();plan()}
+let palette8=[],ready8='',rev8=0,timer8,plot8,auto8=true
+const stamp8=()=>JSON.stringify([v('machine'),v('nozzle'),v('bed'),parts.map(x=>[x.fil,x.noz])])
+async function read8(el){
+ try{
+ let f=el?.files[0],a
+ if(el&&!f)return
+ if(f){el.value='';let q=await fetch('audit',{method:'POST',headers:{'X-FormPrint':'1'},body:f});if(!q.ok)throw Error(await q.text());a=await q.json()}else a=await api('studio8')
+ palette8=(a.filament_colour||[]).map((c,i)=>({color:String(c).slice(0,7),name:String(a.inherits_group?.[i+1]||a.filament_settings_id?.[i]||''),i})).filter(o=>/^#[a-f0-9]{6}$/i.test(o.color))
+ if(!palette8.length)throw Error('未识别到有效的工程颜色。')
+ $('src8').textContent=(f?f.name:a.source)+' · '+palette8.length+' 色，按保存顺序排列。请选择部件对应的卷。'
+ slots();if(support6)heatPanel()
+ }catch(e){palette8=[];slots();if(support6)heatPanel();$('src8').textContent=e.message}
+}
+function paletteMenu8(i){
+ if(!palette8.length)return ''
+ return '<select style="grid-column:1/-1" title="Studio 色卡" onchange="apply8('+i+',this.value)"><option value="">从 Studio 色卡选择…</option>'+palette8.map((o,j)=>'<option value="'+j+'">'+(o.i+1)+' · '+esc(o.name)+' '+esc(o.color)+'</option>').join('')+'</select>'
+}
+function apply8(i,j){
+ if(j===''||!cat)return
+ let o=palette8[j],x=i<0?support6:parts[i],m=cat.materials.find(a=>a.id===o.name)||cat.materials.find(a=>a.id.split(' @')[0]===o.name.split(' @')[0])
+ if(i<0){if(!m||!Array.from($('interface6').options).some(y=>y.value===m.id))return error('这卷耗材没有匹配当前主体的界面料预设，请换一卷。');setSupport6(m.id);support6.color=o.color;plan();return}
+ x.color=o.color
+ if(m){x.fil=m.id;x.brand='';x.price=''}else $('src8').textContent='只应用颜色。未匹配到兼容预设，请手动选择耗材。'
+ ready8='';slots();draw();plan()
+}
+function recommend8(){
+ if(!cat||!parts.length||!v('bed'))return error('先导入模型并选好打印机、喷嘴、实际打印板和耗材。')
+ ready8=stamp8();plan()
+}
+function enable8(on){
+ if(on&&!support6&&cat&&parts[0]?.tune&&parts.length===1&&['PLA','PETG'].includes(material6(parts[0])?.type)&&v('machine')==='X2D'&&parts[0].noz===1){
+ let keys=[cat.plateKey,cat.plateKey+'_initial_layer','additional_cooling_fan_speed']
+ if(keys.some(k=>parts[0].tune[k]!=null)&&confirm('是否清除先前手调的单料板温与辅助风扇，重新计算共用建议？取消将保留手调并检查冲突。'))for(let k of keys)delete parts[0].tune[k]
+ }
+ if(on&&v("bed")&&parts.length&&cat)ready8=stamp8();
+ manual.enable_support=on?'1':'0'
+ auto8=true;support6=null
+ plan()
+}
+function autoSupport8(){
+ if(!cat||!parts.length)return
+ let on=manual.enable_support==='1'||!!support6,x2=v('machine')==='X2D',taken=parts.some(x=>x.noz===2)
+ let t=material6(parts[0])?.type
+ let name=t==='PLA'?'Bambu PETG HF @':t==='PETG'?'Bambu PLA Basic @':''
+ let m=name&&cat.materials.find(x=>x.id.startsWith(name)&&+x.bed)
+ if(on&&auto8){
+ if(x2&&!taken&&m&&parts.every(x=>material6(x)?.type===t)){
+ if(support6?.fil!==m.id)support6={fil:m.id,noz:2,color:'#E6EBEE',interface:true,name:'支撑界面'}
+ }else support6=null
+ }
+ if(!support6&&on)manual.enable_support='1'
+ $('toggle8').checked=on
+ $('route8').textContent=!on?'开启后将按当前材料分配喷嘴并自动试切。':support6?'主喷嘴打印支撑主体，副喷嘴仅打印接触层。外置卷预选 '+support6.fil.split(' @')[0]+'，请核对实物。':!x2?'单喷嘴使用同材支撑。':taken?'副喷嘴已分配给模型，保留分色，使用同材支撑。':auto8?'当前配对或打印板缺少兼容预设，采用同材支撑。':'已选同材支撑。'
+}
+function request8(){
+ return {...cfg(),parts:heatList.map(submitted7).map(({t,full,...x})=>x.interface?x:full?{...x,refs:full.map(y=>y.id)}:{...x,data:b64(binary(t))}),changes:Object.fromEntries(selected().map(o=>[o.k,o.v])),report:report()}
+}
+function stop8(){if(batch9)$('batch9').hidden=true;
+ clearTimeout(timer8);rev8++;plot8=null;$('preview8').hidden=true;$('drawing8').hidden=true;$('summary8').textContent=''
+}
+function schedule8(){
+ stop8()
+ if(!parts.length||!cat)return
+ let b=cat.plateKey,a=material6(parts[0]),p=submitted7(parts[0]),val=k=>p.tune[k]??a?.thermal[k]?.v??'—'
+ $('summary8').textContent=v('machine')+' · '+v('nozzle')+' mm · '+$('bed').selectedOptions[0].text+' ｜ '+[...new Set(heatList.map(x=>x.fil.split(' @')[0]))].join(' + ')+'\n热床目标（首层 / 后续） '+val(b+'_initial_layer')+' / '+val(b)+' °C　主料喷嘴 '+val('nozzle_temperature_initial_layer')+' / '+val('nozzle_temperature')+' °C　模型风扇 '+val('fan_min_speed')+'–'+val('fan_max_speed')+'%'+(support6?'\n不建议用异料打印支撑主体，只用在与模型接触的界面。请检查擦料塔首层。':'')
+ if(!$('toggle8').checked)return
+ $('preview8').hidden=false
+ $('state8').textContent=valid?'正在等待本机 Studio 试切…':'请先处理参数或连接提示，再查看支撑预览。'
+ let token=rev8
+ if(valid)timer8=setTimeout(async()=>{
+ if(token!==rev8)return
+ try{
+ $('state8').textContent='本机 Studio 正在试切，复杂模型可能需要几分钟…'
+ let r=await api('slice',{...request8(),preview:true})
+ if(token!==rev8)return
+ plot8=r.plot
+ $('state8').textContent=(plot8.support||plot8.contact?'试切完成':'试切未识别到支撑路径，请核对悬垂和支撑类型。')+(support6&&!plot8.contact?' 未识别到接触层。':'')+(r.bedVerified?'　热床指令 '+r.bedVerified.join('/')+' °C':'')+'　'+fmt(r.tuned.grams)+' g '+(r.tuned.warning||'')
+ $('drawing8').hidden=false;$('layer8').max=plot8.frames.length-1;$('layer8').value=plot8.focus;frame8()
+ }catch(e){if(token===rev8)$('state8').textContent='试切未完成 · '+e.message}
+ },850)
+}
+function frame8(){
+ if(!plot8)return
+ let f=plot8.frames[+v('layer8')]
+ $('img8').src='data:image/png;base64,'+f.Pixels
+ $('level8').textContent='第 '+f.Layer+' / '+plot8.layers+' 层　Z '+f.Z+' mm　'+(f.Support?'有支撑 ':'')+(f.Contact?'有接触层':'')
+}
+
+let batch9=null,rows9=[],failed9=[],focus9=-1,feed9={}
+const single9=()=>v('machine')!=='X2D'
+function supply9(){
+ let m=v('machine'),a=$('ams')
+ let choices=m==='X2D'?[[1,'AMS 2 Pro × 1'],[2,'AMS 2 Pro × 2']]:m==='A1 mini'?[[0,'无 AMS lite']]:m==='A1'?[[0,'外置单卷'],[1,'AMS lite × 1']]:[[0,'外置单卷'],[1,'AMS × 1'],[2,'AMS × 2']]
+ a.innerHTML=choices.map(([n,t])=>'<option value="'+n+'">'+t+'</option>').join('')
+ a.value=String(m==='X2D'?autoAMS:feed9[m]||0)
+ if(a.selectedIndex<0)a.selectedIndex=0
+ a.disabled=choices.length===1
+}
+function scope9(){
+ let hand=v('source9')==='paint'
+ $('sep9').disabled=hand||parts.length<2
+ if($('sep9').disabled)$('sep9').checked=false
+ $('tilt9').disabled=$('fixed9').checked
+ $('lockbox9').hidden=!$('sep9').checked
+ let old=v('lockpart9')
+ $('lockpart9').innerHTML='<option value="0">全部参与旋转</option>'+parts.map((x,i)=>'<option value="'+(i+1)+'">'+(i+1)+' · '+esc(x.name)+'</option>').join('')
+ if(+old<=parts.length)$('lockpart9').value=old||'0'
+ $('help9').textContent=(hand?'按手办当前配色、工艺和副喷嘴选择试切，保留画笔涂色。':'默认保持装配关系。只有互相独立的零件才选择分开排布，每个分色组作为一个整体。')+' 默认只在板面旋转或平移。换底面可能改变强度和重要表面，建议先启用自动支撑。外观面按原板坐标指定，会跳过使该方向朝下的候选，不能识别五官。间距是布置目标，实际支撑和裙边会占用空间。'
+}
+function jump9(source){
+ $('source9').value=source;scope9();$('layout9').scrollIntoView({behavior:'smooth'})
+}
+const dur9=n=>n==null?'—':(Math.floor(Math.round(n)/3600)?Math.floor(Math.round(n)/3600)+'时':'')+Math.floor(Math.round(n)%3600/60)+'分'+Math.round(n)%60+'秒'
+function cautions9(x){
+ let a=[]
+ if(x.warning)a.push(x.warning)
+ if(x.tower&&x.clearance<6)a.push('擦料塔与模型或支撑投影间距偏小')
+ if(x.ratio>2.6)a.push('高瘦结构，注意晃动')
+ if(x.foot<15)a.push('首层模型接触范围很小，请检查附着')
+ if(x.name.includes('绕')&&!batch9.support)a.push('改变底面且支撑关闭，需检查悬垂')
+ return a
+}
+function rank9(){
+ if(!batch9)return
+ let rows=rows9.slice(),goal=$('goal9').selectedIndex
+ $('status9').textContent=batch9.desc+'　试切通过 '+rows.length+' 组，失败 '+failed9.length+' 组。'+(batch9.stopped?'已停止。':'')+'仅比较本轮候选，绿色为实际塔路径，未生成塔时不计间距。'
+ $('errors9').innerHTML=failed9.length?'<details '+(!rows.length?'open':'')+'><summary>查看已排除方案及原因</summary>'+failed9.map(x=>'<p>'+esc(x)+'</p>').join('')+'<p>如空间不够，请减少同盘部件或分盘试切。</p></details>':''
+ if(!rows.length){$('table9').innerHTML='';$('detail9').innerHTML='';return}
+ let lo=k=>Math.min(...rows.map(x=>x[k])),hi=k=>Math.max(...rows.map(x=>x[k]))
+ const t=lo('time'),g=lo('grams'),f=hi('foot'),h=hi('height'),s=hi('supportTime')
+ const score=x=>[.65*x.time/t+.25*x.grams/g+.1*x.supportTime/(s||1),x.time,x.grams,x.supportTime/(s||1)+.04*x.time/t,.45*x.height/(h||1)+.35*(1-x.foot/(f||1))+.2*Math.min(1,x.ratio/3)][goal]
+ rows.sort((x,y)=>cautions9(x).length-cautions9(y).length||score(x)-score(y)||x.time-y.time)
+ let best=rows[0],base=rows.find(x=>x.name==='原始摆盘')
+ $('table9').innerHTML='<table><thead><tr><th>方案 · 按提醒数优先</th><th>总时间</th><th>用料 g</th><th>空驶</th><th>支撑用时</th><th>换料</th><th>塔间距</th><th>提醒</th></tr></thead><tbody>'+rows.map((x,i)=>'<tr><td><button class="sm '+(!i?'primary':'')+'" onclick="show9('+x.index+')">'+(!i?'首选 · ':'')+esc(x.name)+'</button></td><td>'+dur9(x.time)+'</td><td>'+fmt(x.grams)+'</td><td>'+dur9(x.travel)+'</td><td>'+dur9(x.supportTime)+'</td><td>'+(x.swaps??'—')+'</td><td>'+(x.tower?fmt(x.clearance)+' mm':'—')+'</td><td>'+cautions9(x).length+'</td></tr>').join('')+'</tbody></table><p>点击方案查看。先比较风险提醒数，再按目标排序。均衡按相对耗时 65%、耗材 25%、支撑用时 10% 计分。外观以支撑用时近似，稳定参考高度、首层路径和高宽比，均需目视确认。</p>'
+ batch9.best=best.index;show9(best.index)
+}
+function show9(i){
+ focus9=i
+ let x=rows9.find(y=>y.index===i),base=rows9.find(y=>y.name==='原始摆盘'),a=cautions9(x)
+ let delta=base&&x!==base?'相对原始摆盘，'+(base.time>=x.time?'节省 ':'增加 ')+dur9(Math.abs(base.time-x.time))+'，耗材变化 '+(x.grams>base.grams?'+':'')+fmt(x.grams-base.grams)+' g。':''
+ $('detail9').innerHTML='<div class="grid"><div><img style="width:100%;max-width:520px;border:1px solid #dbe4e0" alt="试切路径俯视图" src="data:image/png;base64,'+x.image+'"><p>深蓝 · 模型　橙 · 支撑　紫 · 接触层　绿 · 擦料塔　灰 · 裙边等</p></div><div><h3>'+esc(x.name)+'</h3><p>'+delta+'</p><p>高度 '+fmt(x.height)+' mm　共 '+x.layers+' 层<br>首层模型路径覆盖约 '+fmt(x.foot)+' mm²<br>'+(x.tower?'塔路径耗时 '+dur9(x.towerTime)+'，与模型及支撑投影间距约 '+fmt(x.clearance)+' mm。':'试切未识别到擦料塔路径。')+(x.bed?'<br>已核对板温指令 '+x.bed.join('/')+' °C':'')+'</p><div class="note '+(a.length?'warn':'')+'">'+esc(a.join('。')||'本轮未触发额外提醒。')+'</div><p>图片叠加各层挤出线，圆弧按弦显示。间距按投影外接矩形估算，不含喷头外壳、翘边或脱落。低于 6 mm 提醒，不能保证不碰撞。请用 Studio 逐层检查。</p><div class="btns"><button class="primary" onclick="keep9(true)">保存此方案并打开</button><button onclick="keep9(false)">仅保存此方案</button></div><p id="saved9"></p></div></div>'
+}
+async function keep9(open){
+ const x=rows9.find(y=>y.index===focus9)
+ await busy('保存已试切的工程…',async()=>{
+ if(!x.saved)x.saved=await api('layout9',{id:batch9.id,plate:x.index,open:true})
+ $('saved9').textContent='已保存 '+x.saved.path
+ if(open)await api('open',{id:x.saved.id,studio:batch9.studio,open:true})
+ })
+}
+async function run9(){
+ let hand=v('source9')==='paint'
+ if(!cat||!cat.studio)return error('请连接本机 Bambu Studio。')
+ if(!hand&&(!valid||ready8!==stamp8()))return error('请先导入模型、完成推荐并处理参数错误。')
+ if(hand&&(!src7||single9()||!map7.length))return error('请先在手办专用区载入 X2D 工程并完成配色。')
+ let o={protect:+v('protect9'),lockPart:+v('lockpart9'),limit:+v('limit9'),fixed:$('fixed9').checked,tilt:!$('fixed9').checked&&$('tilt9').checked,separate:!hand&&$('sep9').checked,lockTower:$('tower9').checked,gap:+v('gap9')}
+ if(o.gap<6||o.gap>50)return error('预留间距为 6–50 mm。')
+ if(o.separate&&!confirm('每个分色组会单独落到板面并重新排列。请确认它们是互相独立的零件，装配件或手办分色请取消。'))return
+ if(o.limit===20&&!confirm('最多串行试切 20 次，大模型可能较慢。继续？'))return
+ stop7=false;clearTimeout(timer8)
+ await busy('正在准备摆盘并核对工艺…',async()=>{
+ let req=hand?{...cfg(),id:src7.id,changes:changes7(),report:JSON.stringify({map:map7,right:+v('right7'),clean:$('clean7').checked})}:request8()
+ batch9=null;rows9=[];failed9=[];$('batch9').hidden=true
+ batch9=await api(hand?'palette7':'slice',{...req,layout:true,options9:o})
+ batch9.desc=(o.protect?'保护 '+$('protect9').selectedOptions[0].text+' · ':'')+(hand?'手办保色':'普通导入')+' · '+v('machine')+' · '+v('nozzle')+' mm · '+$('bed').selectedOptions[0].text+' · '+batch9.size.join(' × ')+' mm'
+ batch9.studio=v('studio');batch9.support=+(req.changes.enable_support??(hand?src7.support:cat.profile.enable_support))
+ $('stop7').hidden=false
+ try{
+ for(let [i,label] of batch9.names.entries()){
+ if(stop7)break
+ $('work').textContent='试切 '+(i+1)+' / '+batch9.names.length+'　'+label
+ try{rows9.push(await api('layout9',{id:batch9.id,plate:i}))}
+ catch(e){failed9.push(label+' · '+(/conflict|collision|overlap/i.test(e.message)?'Studio 检测到路径冲突。':'')+e.message.slice(0,550))}
+ }
+ }finally{$('stop7').hidden=true}
+ batch9.stopped=stop7;$('batch9').hidden=false;rank9()
+ })
+ $('layout9').scrollIntoView({behavior:'smooth'})
+}
+
+async function init(){
+ $('optAI').checked=false;switchAI()
+ let s=await api('settings');pref=s.prefs||{};mem=pref.mem||{};mode=pref.mode||0;autoAMS=pref.ams||1;feed9=pref.feed9||{}
+ for(let id of ids){let a=pref[id]??(id==='root'?null:s[id]);if(a!=null&&a!=='')$(id).value=a}
+ $('out').textContent='输出文件夹　'+s.out;await refresh()
+}
+$('busy').addEventListener('cancel',e=>{e.preventDefault();if(!$('stop7').hidden){stop7=true;$('stop7').hidden=true}})
+for(let id of ['source9','fixed9','tilt9','tower9','sep9','protect9','lockpart9','gap9','limit9'])$(id).addEventListener('change',()=>{$('batch9').hidden=true})
+$('p7').addEventListener('change',()=>{if(batch9)$('batch9').hidden=true})
+init().catch(error)
+</script></html>
