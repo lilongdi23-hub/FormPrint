@@ -1,119 +1,44 @@
-FormPrint｜层序
-让每一次 3D 打印，都有更合理的参数选择。
-FormPrint 是一款为拓竹（Bambu Lab）打印机设计的智能打印优化助手。
+# FormPrint · 层序
 
-通过分析打印机型号、喷嘴直径、打印板、耗材、模型结构以及颜色分布，自动推荐切片参数，解释调整原因，并调用 Bambu Studio 进行实际试切和方案比较。
+**为拓竹打印机比较切片参数和摆盘方案。** 在本机调用 Bambu Studio，查看每个方案预计要花多少时间、用多少耗材，再决定保存哪一个。
 
-让普通用户也能够理解、调整和优化自己的打印方案。
+[English](#english) · [提交反馈 / Report an issue](https://github.com/lilongdi23-hub/FormPrint/issues)
 
-免费使用 · 本地运行 · 无须 AI API · 参数可解释 · 保留手动控制
-为什么开发 FormPrint？
-作为一名 3D 打印爱好者，我经常遇到这样的问题：
-- 这个模型应该使用多少层高？
-- PLA 和 PETG 混合打印时，热床温度应该如何设置？
-- 多色手办如何减少换料次数和废料？
-- 模型应该怎样摆放才能减少支撑？
-- 调整某个参数，究竟能节省多少打印时间？
-- 为什么使用默认设置仍然会出现打印问题？
-这些问题促使我开发了 FormPrint。
+**0.9 Beta · Windows 11 x64 · 核心功能无需 AI 或 API Key**
 
-希望通过这个项目，让更多人能够以较低的学习成本获得更好的打印体验。
-核心功能
-🖨️ 智能切片参数推荐
-- 根据打印机型号匹配官方预设。
-- 根据喷嘴、打印板和耗材调整推荐策略。
-- 分析模型尺寸、高宽比、底面积和悬垂区域。
-- 提供均衡、外观、强度、省料及装配模式。
-- 自动生成可编辑的 Bambu Studio 工程。
-📊 可解释的参数调整
-每一项工艺参数均可查看：
-- 原厂默认值。
-- 软件推荐值。
-- 最终写入值。
-- 参数调整原因。
-- 潜在风险及注意事项。
-用户可以手动修改参数，并重新进行风险检查。
-🌡️ 材料与环境管理
-支持根据实际耗材预设管理喷嘴温度、热床温度、腔体温度、模型风扇和辅助风扇。
+## 你可以用它做什么？
 
-提供多材料共用热床检查及材料冲突提示。
-🎨 多色打印优化
-- 读取拓竹工程中的耗材与颜色信息。
-- 读取本机 Studio 保存的耗材配置。
-- 相近颜色合并。
-- 重要颜色锁定。
-- 多色方案试切比较。
-- X2D 主副喷嘴颜色分配优化。
-- 部分拓竹 3MF 工程逐面涂色保留。
-🔧 双喷嘴异料支撑
-针对 X2D 提供 PLA、PETG 等兼容材料的支撑界面配置。
+- **选参数**　按机型、喷嘴、打印板和耗材匹配预设。对照默认值与推荐值，查看调整原因，手动修改后检查风险。
+- **比较摆盘**　尝试模型旋转、换底面和移动擦料塔。通过本机试切比较总时间、空驶、耗材与支撑用时，保存选中的 3MF 工程。
+- **处理多色模型**　合并相近颜色，锁定重要颜色。手办保色入口仅适用于符合要求的 X2D 单盘、单网格、同款 PLA 逐面涂色工程。
+- **设置 X2D 异料支撑**　主体料打印支撑结构，副喷嘴打印接触层。检查共用板温和试切路径。
 
-自动区分支撑主体和接触层，检查共用热床温度，并通过实际试切生成支撑路径预览。
-📐 智能摆盘
-自动生成多种摆盘候选方案，通过 Bambu Studio 实际试切，比较：
-- 预计打印时间。
-- 耗材使用量。
-- 喷头空驶时间。
-- 支撑打印时间。
-- 换料次数。
-- 擦料塔位置及投影间距。
-支持模型旋转、倾斜、方向锁定、重要外观面保护及独立零件排布。
-🤖 可选 AI 功能
-核心功能无需 AI 即可运行。
+## 一次摆盘对比
 
-用户可以自行启用 DeepSeek API，用于参数复核及辅助设计，也可以连接自行部署的本地三维模型生成服务。
-支持的打印机
-打印机	当前支持范围
-Bambu Lab X2D	双喷嘴、AMS、多色及异料支撑
-Bambu Lab A1 mini	单色打印
-Bambu Lab A1	单色及 AMS lite
-Bambu Lab P1S	单色及 AMS
-Bambu Lab P1P	单色及 AMS
-Bambu Lab P2S	单色及 AMS
-Bambu Lab X1 Carbon	单色及 AMS
-Bambu Lab X1	单色及 AMS
-Bambu Lab X1E	单色及 AMS
-Bambu Lab H2S	单色及 AMS
-支持的文件格式
-STL、3MF、OBJ、STEP、STP、IGES、IGS、BREP、SCAD、SVG、DXF。
+同一个悬挑测试件，使用 X2D、0.4 mm 喷嘴、纹理 PEI 板、PLA Basic 主体和 PETG HF 支撑界面。
 
-不同格式的颜色、装配及模型解析能力有所区别。部分格式需要安装 OpenSCAD。
-快速开始
-1. 安装 Bambu Studio。
-2. 从 Releases 下载最新 Windows 压缩包。
-3. 完整解压至独立文件夹。
-4. 双击运行 FormPrint.exe。
-5. 导入模型并选择打印设备与耗材。
-6. 获取推荐参数并检查风险。
-7. 选择智能摆盘方案。
-8. 生成 3MF 工程，在 Bambu Studio 中检查并打印。
-隐私与本地运行
-- 核心计算在本地完成。
-- 默认关闭 AI 功能。
-- 无须注册 FormPrint 账号。
-- 无须购买 API 服务。
-- 不自动发送打印任务。
-- 不直接覆盖原始模型及官方预设。
-开发计划
-- [ ] 更多打印机及耗材品牌支持。
-- [ ] 更精确的碰撞风险检测。
-- [ ] 实时 AMS 耗材同步。
-- [ ] 打印失败原因分析。
-- [ ] 自动拆件及连接结构设计。
-- [ ] 打印历史和材料校准数据库。
-- [ ] 中英文双语界面。
-- [ ] macOS 与 Linux 桌面版本。
-参与项目
-欢迎来自不同国家和地区的 3D 打印爱好者参与测试。
+| 方案 | Studio 预计时间 | 预计耗材 |
+|---|---:|---:|
+| 原始摆盘 | 31 分 46 秒 | 11.31 g |
+| 调整板面位置和擦料塔 | 31 分 34 秒 | 11.31 g |
+| 侧放 90° | 12 分 44 秒 | 3.26 g |
 
-如果你发现参数推荐不合理、模型解析失败或存在兼容性问题，欢迎通过 Issues 提交反馈。
+这个零件侧放后无需支撑。其他模型的收益会不同，换底面也可能改变强度、接缝和外观。
 
-建议附上打印机型号、喷嘴直径、耗材型号、打印板类型、Bambu Studio 版本以及实际打印结果。
+## 机型与测试范围
 
-本项目在 AI 辅助下开发，欢迎开发者参与代码审查、算法优化和功能改进。
-免责声明
-本项目为独立开发的第三方工具，与 Bambu Lab 官方不存在隶属或授权关系。
+X2D、A1 mini、A1、P1S、P1P、P2S、X1 Carbon、X1、X1E、H2S。当前 A1 mini 按单卷配置。X2D 按主喷嘴连接 AMS、副喷嘴使用外置单卷配置。
 
-当前版本处于 Beta 测试阶段。参数推荐、打印时间估算及碰撞风险提示均存在局限性。
+已使用 Linux 版 Bambu Studio 2.9.2.65 对以上机型进行 0.4 mm 样件试切。Windows 版本为交叉编译，尚未完成 Windows 及实体打印机验证。试切不能排除翘边、掉件或喷头碰撞。请在 Studio 打开完整工程，重新切片并检查料槽、温度、支撑及运动路径。
 
-用户应在打印前通过 Bambu Studio 核对最终切片参数、材料兼容性和打印路径。
+## 参与测试
+
+欢迎在 [Issues](https://github.com/lilongdi23-hub/FormPrint/issues) 反馈。请附机型、喷嘴、板材、耗材、Studio 版本、复现步骤和预期结果。请勿提交 API 密钥、账户配置或未经授权的模型。
+
+## English
+
+FormPrint is an independent Windows desktop assistant for Bambu Lab printers. It explains recommended settings, runs local trial slices with Bambu Studio, and compares print time, travel, material use and support time. Save the layout you choose as an editable 3MF project. Core features require no AI service or API key.
+
+Version 0.9 is a beta. Sample projects were sliced with Bambu Studio 2.9.2.65 on Linux using 0.4 mm profiles for the ten machines listed above. The Windows build and physical printers have not been verified. Review the sliced toolpaths and material assignments before printing.
+
+FormPrint 是独立第三方项目，与拓竹官方无隶属关系。FormPrint is not affiliated with or endorsed by Bambu Lab.
